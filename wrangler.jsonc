@@ -1,7 +1,7 @@
 {
   "name": "espyal-docs",
-  "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" },
+  "compatibility_date": "2026-11-26",
+  "assets": { "directory": "./build", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" },
   "routes": [{ "pattern": "espyal.com", "custom_domain": true }],
   "env": {
     "stage": {

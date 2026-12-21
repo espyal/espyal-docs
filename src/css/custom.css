@@ -1,0 +1,87 @@
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+/* Palette from the logo: cyan where a value enters the graph, ember where it lands. */
+:root {
+    --esp-cyan: #0a78a3;
+    --esp-ember: #c25a00;
+    --esp-ink: #0d1b26;
+    --esp-slate: #5b6b7a;
+    --esp-rule: #d5dee6;
+
+    --ifm-color-primary: #0a78a3;
+    --ifm-color-primary-dark: #08668a;
+    --ifm-color-primary-darker: #075b7c;
+    --ifm-color-primary-darkest: #05425a;
+    --ifm-color-primary-light: #0b89bb;
+    --ifm-color-primary-lighter: #0c94c9;
+    --ifm-color-primary-lightest: #0eadeb;
+
+    --ifm-font-family-base: "IBM Plex Sans", system-ui, sans-serif;
+    --ifm-heading-font-family: "IBM Plex Sans", system-ui, sans-serif;
+    --ifm-font-family-monospace: "IBM Plex Mono", ui-monospace, monospace;
+    --ifm-heading-font-weight: 600;
+    --ifm-line-height-base: 1.65;
+    --ifm-code-font-size: 90%;
+    --ifm-color-content: #1a2833;
+    --docusaurus-highlighted-code-line-bg: rgba(10, 120, 163, 0.12);
+}
+
+html[data-theme="dark"] {
+    --esp-cyan: #3bb8e8;
+    --esp-ember: #f5871f;
+    --esp-slate: #8aa0b2;
+    --esp-rule: #1f3445;
+
+    --ifm-color-primary: #3bb8e8;
+    --ifm-color-primary-dark: #24afe5;
+    --ifm-color-primary-darker: #1aa9df;
+    --ifm-color-primary-darkest: #1690bf;
+    --ifm-color-primary-light: #51c0ea;
+    --ifm-color-primary-lighter: #5fc5ec;
+    --ifm-color-primary-lightest: #7fd0f0;
+
+    --ifm-background-color: var(--esp-ink);
+    --ifm-background-surface-color: #102230;
+    --ifm-navbar-background-color: #0d1b26;
+    --ifm-color-content: #d9e3ea;
+    --ifm-code-background: #14293a;
+    --ifm-table-stripe-background: rgba(59, 184, 232, 0.04);
+    --ifm-toc-border-color: var(--esp-rule);
+    --docusaurus-highlighted-code-line-bg: rgba(59, 184, 232, 0.14);
+}
+
+.navbar {
+    border-bottom: 1px solid var(--esp-rule);
+    box-shadow: none;
+}
+
+.footer--dark {
+    --ifm-footer-background-color: #0a1620;
+}
+
+/* The docs are dense: tables scroll inside the column rather than stretching the page. */
+.markdown table {
+    display: block;
+    overflow-x: auto;
+    font-size: 0.875rem;
+}
+
+.markdown h1 {
+    font-size: 2.25rem;
+    letter-spacing: -0.01em;
+}
+
+.markdown code {
+    border: none;
+}
+
+/* Command names used as headings read as headings, not as code slabs. */
+.markdown :is(h1, h2, h3, h4) code,
+.table-of-contents code {
+    background: none;
+    padding: 0;
+}

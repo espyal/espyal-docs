@@ -1,14 +1,28 @@
 {
   "name": "espyal-docs",
+  "version": "0.0.0",
   "private": true,
-  "type": "module",
   "scripts": {
-    "build": "node build.mjs",
-    "deploy": "node build.mjs && wrangler deploy",
-    "deploy:stage": "node build.mjs && wrangler deploy --env stage"
+    "start": "docusaurus start",
+    "build": "docusaurus build",
+    "serve": "docusaurus serve",
+    "clear": "docusaurus clear",
+    "deploy": "docusaurus build && wrangler deploy",
+    "deploy:stage": "docusaurus build && wrangler deploy --env stage"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@fontsource/ibm-plex-sans": "5.3.1",
+    "@mdx-js/react": "3.1.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
   },
   "devDependencies": {
-    "marked": "18.4.2",
     "wrangler": "4.166.0"
+  },
+  "engines": {
+    "node": ">=20.0"
   }
 }

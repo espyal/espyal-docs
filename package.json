@@ -1,0 +1,14 @@
+{
+  "name": "espyal-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "deploy": "node build.mjs && wrangler deploy",
+    "deploy:stage": "node build.mjs && wrangler deploy --env stage"
+  },
+  "devDependencies": {
+    "marked": "18.4.2",
+    "wrangler": "4.166.0"
+  }
+}

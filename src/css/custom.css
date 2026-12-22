@@ -1,66 +1,143 @@
 @import "@fontsource/ibm-plex-sans/400.css";
-@import "@fontsource/ibm-plex-sans/500.css";
 @import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
 @import "@fontsource/ibm-plex-mono/400.css";
-@import "@fontsource/ibm-plex-mono/500.css";
 
-/* Palette from the logo: cyan where a value enters the graph, ember where it lands. */
+/* Espyal brand kit 1.0.0 tokens, under the kit's own names. Values change in the kit first, then here. */
 :root {
-    --esp-cyan: #0a78a3;
-    --esp-ember: #c25a00;
-    --esp-ink: #0d1b26;
-    --esp-slate: #5b6b7a;
-    --esp-rule: #d5dee6;
+    --terminal-surface: #0b1722;
+    --terminal-raised: #152b3d;
+    --terminal-ink: #edf7fc;
+    --terminal-muted: #a9bed0;
+    --terminal-keyword: #65d1f6;
+    --terminal-string: #ffab64;
+    --terminal-comment: #9cbcd1;
 
-    --ifm-color-primary: #0a78a3;
-    --ifm-color-primary-dark: #08668a;
-    --ifm-color-primary-darker: #075b7c;
-    --ifm-color-primary-darkest: #05425a;
-    --ifm-color-primary-light: #0b89bb;
-    --ifm-color-primary-lighter: #0c94c9;
-    --ifm-color-primary-lightest: #0eadeb;
+    --heading-size: clamp(1.7rem, 3.2vw, 2.65rem);
+    --panel-radius: 8px;
 
-    --ifm-font-family-base: "IBM Plex Sans", system-ui, sans-serif;
-    --ifm-heading-font-family: "IBM Plex Sans", system-ui, sans-serif;
-    --ifm-font-family-monospace: "IBM Plex Mono", ui-monospace, monospace;
-    --ifm-heading-font-weight: 600;
-    --ifm-line-height-base: 1.65;
-    --ifm-code-font-size: 90%;
-    --ifm-color-content: #1a2833;
-    --docusaurus-highlighted-code-line-bg: rgba(10, 120, 163, 0.12);
+    --color-canvas: #f2f6fb;
+    --color-surface: #ffffff;
+    --color-raised: #e5edf6;
+    --color-ink: #0d1b26;
+    --color-muted: #465c70;
+    --color-line: #c1cfe0;
+    --color-control: #698197;
+    --color-primary: #075d82; /* modeled origin, interaction */
+    --color-on-primary: #ffffff;
+    --color-accent: #944200; /* modeled output, boundary */
+    --color-success: #21623a;
+    --color-warning: #805000;
+    --color-error: #a82d43;
+    --color-info: #1b5d9c;
 }
 
 html[data-theme="dark"] {
-    --esp-cyan: #3bb8e8;
-    --esp-ember: #f5871f;
-    --esp-slate: #8aa0b2;
-    --esp-rule: #1f3445;
+    --color-canvas: #0d1b26;
+    --color-surface: #112536;
+    --color-raised: #1a3448;
+    --color-ink: #eef6fb;
+    --color-muted: #a9bed0;
+    --color-line: #324e66;
+    --color-control: #7897b0;
+    --color-primary: #65d1f6;
+    --color-on-primary: #0d2636;
+    --color-accent: #ffab64;
+    --color-success: #8ad8ac;
+    --color-warning: #ffcb77;
+    --color-error: #ff9faa;
+    --color-info: #98c9ff;
+}
 
-    --ifm-color-primary: #3bb8e8;
-    --ifm-color-primary-dark: #24afe5;
-    --ifm-color-primary-darker: #1aa9df;
-    --ifm-color-primary-darkest: #1690bf;
-    --ifm-color-primary-light: #51c0ea;
-    --ifm-color-primary-lighter: #5fc5ec;
-    --ifm-color-primary-lightest: #7fd0f0;
+/* Tokens to Infima, for both themes. `html:root` matches the specificity of Infima's own dark-theme block. */
+html:root {
+    --ifm-color-primary: var(--color-primary);
+    --ifm-color-primary-dark: color-mix(in srgb, var(--color-primary), black 8%);
+    --ifm-color-primary-darker: color-mix(in srgb, var(--color-primary), black 14%);
+    --ifm-color-primary-darkest: color-mix(in srgb, var(--color-primary), black 28%);
+    --ifm-color-primary-light: color-mix(in srgb, var(--color-primary), white 8%);
+    --ifm-color-primary-lighter: color-mix(in srgb, var(--color-primary), white 14%);
+    --ifm-color-primary-lightest: color-mix(in srgb, var(--color-primary), white 28%);
 
-    --ifm-background-color: var(--esp-ink);
-    --ifm-background-surface-color: #102230;
-    --ifm-navbar-background-color: #0d1b26;
-    --ifm-color-content: #d9e3ea;
-    --ifm-code-background: #14293a;
-    --ifm-table-stripe-background: rgba(59, 184, 232, 0.04);
-    --ifm-toc-border-color: var(--esp-rule);
-    --docusaurus-highlighted-code-line-bg: rgba(59, 184, 232, 0.14);
+    --ifm-font-family-base: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ifm-heading-font-family: var(--ifm-font-family-base);
+    --ifm-font-family-monospace: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+    --ifm-font-weight-semibold: 600;
+    --ifm-heading-font-weight: 600;
+    --ifm-line-height-base: 1.62;
+    --ifm-code-font-size: 90%;
+    --ifm-pre-line-height: 1.65;
+    --ifm-global-radius: var(--panel-radius);
+    --ifm-code-border-radius: 4px;
+    --ifm-pre-border-radius: var(--panel-radius);
+
+    --ifm-background-color: var(--color-canvas);
+    --ifm-background-surface-color: var(--color-surface);
+    --ifm-color-content: var(--color-ink);
+    --ifm-color-content-secondary: var(--color-muted);
+    --ifm-navbar-background-color: var(--color-surface);
+    --ifm-navbar-link-color: var(--color-muted);
+    --ifm-menu-color: var(--color-muted);
+    --ifm-hover-overlay: var(--color-raised);
+    --ifm-code-background: var(--color-raised);
+    --ifm-table-background: var(--color-surface);
+    --ifm-table-stripe-background: var(--color-surface);
+    --ifm-table-border-color: var(--color-line);
+    --ifm-toc-border-color: var(--color-line);
+    --ifm-hr-background-color: var(--color-line);
+    --ifm-blockquote-color: var(--color-muted);
+    --ifm-blockquote-border-color: var(--color-line);
+    --docusaurus-highlighted-code-line-bg: var(--terminal-raised);
 }
 
 .navbar {
-    border-bottom: 1px solid var(--esp-rule);
+    border-bottom: 1px solid var(--color-line);
     box-shadow: none;
 }
 
+.navbar__brand {
+    color: var(--color-ink);
+}
+
 .footer--dark {
-    --ifm-footer-background-color: #0a1620;
+    --ifm-footer-background-color: var(--terminal-surface);
+    --ifm-footer-color: var(--terminal-muted);
+    --ifm-footer-link-color: var(--terminal-muted);
+    --ifm-footer-link-hover-color: var(--terminal-keyword);
+    --ifm-footer-title-color: var(--terminal-ink);
+}
+
+.button--primary {
+    --ifm-button-color: var(--color-on-primary);
+}
+
+.button--outline,
+.button--outline:is(:hover, :active) {
+    --ifm-button-border-color: var(--color-control);
+    --ifm-button-color: var(--color-primary);
+}
+
+.button--outline:is(:hover, :active) {
+    --ifm-button-background-color: var(--color-raised);
+}
+
+/* The status color carries the label and the rule; body text stays ink. */
+.alert {
+    --status: var(--color-muted);
+    --ifm-alert-background-color: var(--color-raised);
+    --ifm-alert-foreground-color: var(--color-ink);
+    --ifm-alert-border-color: var(--status);
+    --ifm-alert-shadow: none;
+}
+
+.alert--info { --status: var(--color-info); }
+.alert--success { --status: var(--color-success); }
+.alert--warning { --status: var(--color-warning); }
+.alert--danger { --status: var(--color-error); }
+
+.alert > [class*="admonitionHeading"] {
+    color: var(--status);
+    --ifm-alert-foreground-color: var(--status);
 }
 
 /* The docs are dense: tables scroll inside the column rather than stretching the page. */
@@ -71,12 +148,17 @@ html[data-theme="dark"] {
 }
 
 .markdown h1 {
-    font-size: 2.25rem;
+    font-size: var(--heading-size);
+    line-height: 1.08;
     letter-spacing: -0.01em;
 }
 
 .markdown code {
     border: none;
+}
+
+.theme-code-block {
+    --ifm-code-border-radius: var(--panel-radius);
 }
 
 /* Command names used as headings read as headings, not as code slabs. */

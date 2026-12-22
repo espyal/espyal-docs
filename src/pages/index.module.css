@@ -20,7 +20,7 @@
     font-size: 1.2rem;
     line-height: 1.6;
     max-width: 34rem;
-    color: var(--esp-slate);
+    color: var(--color-muted);
 }
 
 .actions {
@@ -34,46 +34,86 @@
     margin: 0;
 }
 
-.yaml {
-    margin: 0;
-    padding: 1.25rem 1.5rem;
-    font-size: 0.85rem;
-    line-height: 1.6;
-    border: 1px solid var(--esp-rule);
-    border-radius: 6px;
-    background: var(--ifm-code-background);
-}
-
-/* The trace is the one designed element: each node's marker moves from cyan (source) to ember (sink). */
+/* One spine in the control color. Cyan marks modeled values and ember marks the output, as the legend says. */
 .trace {
     list-style: none;
-    margin: 1.5rem 0 0;
-    padding: 0 0 0 1.5rem;
-    border-left: 2px solid;
-    border-image: linear-gradient(var(--esp-cyan), var(--esp-ember)) 1;
+    margin: 0;
+    padding: 1.5rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--panel-radius) var(--panel-radius) 0 0;
 }
 
 .trace li {
-    --tone: color-mix(in oklab, var(--esp-cyan), var(--esp-ember) calc(var(--step) * 100%));
+    --tone: var(--color-primary);
     position: relative;
-    padding-bottom: 0.9rem;
+    padding: 0 0 0.9rem 1.5rem;
+}
+
+.trace li:last-child {
+    --tone: var(--color-accent);
+    padding-bottom: 0;
+}
+
+.trace li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 0.8rem;
+    bottom: -0.8rem;
+    width: 2px;
+    background: var(--color-control);
+}
+
+.trace li::before,
+.legend span::before {
+    content: "";
+    border-radius: 50%;
+    background: var(--tone);
 }
 
 .trace li::before {
-    content: "";
     position: absolute;
-    left: calc(-1.5rem - 6px);
-    top: 0.45rem;
+    z-index: 1;
+    left: 0;
+    top: 0.5rem;
     width: 10px;
     height: 10px;
-    border-radius: 50%;
-    background: var(--tone);
-    box-shadow: 0 0 0 3px var(--ifm-background-color);
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--ifm-font-family-monospace);
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-top: 0;
+    border-radius: 0 0 var(--panel-radius) var(--panel-radius);
+}
+
+.legend span {
+    --tone: var(--color-primary);
+}
+
+.legend span:last-child {
+    --tone: var(--color-accent);
+}
+
+.legend span::before {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 0.5rem;
 }
 
 .node {
     font-size: 0.9rem;
-    font-weight: 500;
     color: var(--tone);
     background: none;
     border: none;
@@ -84,13 +124,13 @@
     display: block;
     font-family: var(--ifm-font-family-monospace);
     font-size: 0.75rem;
-    color: var(--esp-slate);
+    color: var(--color-muted);
     margin-top: 0.15rem;
 }
 
 .caption {
     font-size: 0.9rem;
-    color: var(--esp-slate);
+    color: var(--color-muted);
     margin-top: 0.5rem;
     max-width: 38rem;
 }
@@ -99,7 +139,7 @@
     max-width: 76rem;
     margin: 0 auto;
     padding: 2rem 2rem 5rem;
-    border-top: 1px solid var(--esp-rule);
+    border-top: 1px solid var(--color-line);
 }
 
 .sectionsHeading {
@@ -113,12 +153,19 @@
     margin: 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2rem 3rem;
+    gap: 1rem;
+}
+
+.grid li {
+    padding: 1.5rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--panel-radius);
 }
 
 .grid p {
     margin: 0.35rem 0 0;
-    color: var(--esp-slate);
+    color: var(--color-muted);
     font-size: 0.95rem;
 }
 
@@ -146,9 +193,5 @@
     }
     .grid {
         grid-template-columns: minmax(0, 1fr);
-    }
-    .yaml {
-        font-size: 0.75rem;
-        padding: 1rem;
     }
 }

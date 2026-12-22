@@ -1,6 +1,17 @@
 import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
 
+// Code sits on the kit's terminal surface in both themes, so there is one theme. Colors are tokens from custom.css.
+const terminal = {
+    plain: { color: "var(--terminal-ink)", backgroundColor: "var(--terminal-surface)" },
+    styles: [
+        { types: ["comment", "prolog"], style: { color: "var(--terminal-comment)" } },
+        { types: ["keyword", "atrule", "property", "function", "builtin", "tag", "class-name"], style: { color: "var(--terminal-keyword)" } },
+        { types: ["string", "char", "attr-value", "regex"], style: { color: "var(--terminal-string)" } },
+        { types: ["punctuation", "operator"], style: { color: "var(--terminal-muted)" } },
+    ],
+};
+
 const config: Config = {
     title: "Espyal",
     tagline: "Graph-based static analysis for CI/CD configuration",
@@ -64,7 +75,7 @@ const config: Config = {
             copyright: `© ${new Date().getFullYear()} Shriyans Sudhi`,
         },
         colorMode: { defaultMode: "dark", respectPrefersColorScheme: true },
-        prism: { additionalLanguages: ["bash", "csharp", "cypher"] },
+        prism: { theme: terminal, darkTheme: terminal, additionalLanguages: ["bash", "csharp", "cypher"] },
     } satisfies Preset.ThemeConfig,
 };
 

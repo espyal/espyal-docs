@@ -1,4 +1,5 @@
 import Link from "@docusaurus/Link";
+import CodeBlock from "@theme/CodeBlock";
 import Layout from "@theme/Layout";
 import styles from "./index.module.css";
 
@@ -47,22 +48,26 @@ export default function Home() {
                         </p>
                         <div className={styles.actions}>
                             <Link className="button button--primary button--lg" to="/intro">Read the docs</Link>
-                            <Link className="button button--secondary button--outline button--lg" to="/architecture/overview">
+                            <Link className="button button--outline button--lg" to="/architecture/overview">
                                 Architecture overview
                             </Link>
                         </div>
                     </div>
 
                     <figure className={styles.example}>
-                        <pre className={styles.yaml}><code>{workflow}</code></pre>
+                        <CodeBlock language="yaml">{workflow}</CodeBlock>
                         <ol className={styles.trace} aria-label="Data flow from the input to the shell command">
-                            {trace.map(([node, edge], i) => (
-                                <li key={node} style={{ "--step": i / (trace.length - 1) } as React.CSSProperties}>
+                            {trace.map(([node, edge]) => (
+                                <li key={node}>
                                     <code className={styles.node}>{node}</code>
                                     {edge && <span className={styles.edge}>FLOWS_TO {edge}</span>}
                                 </li>
                             ))}
                         </ol>
+                        <p className={styles.legend}>
+                            <span>Modeled input</span>
+                            <span>Modeled output</span>
+                        </p>
                         <figcaption className={styles.caption}>
                             The <code>FLOWS_TO</code> path Espyal records for <code>inputs.version</code>, from the
                             declared input to the shell variable that reads it.{" "}

@@ -1,0 +1,33 @@
+---
+title: Scan your first repository
+description: Run the Espyal CLI on a local GitHub Actions repository and export findings as JSON or SARIF.
+---
+
+import CloudCard from "@site/src/components/CloudLink";
+
+To skip local setup, [start with a hosted scan](#start-with-a-hosted-scan).
+
+[Install the engine and query pack](installation.mdx), then work from their parent directory. Replace `/path/to/repository` with a local checkout that contains GitHub Actions workflows.
+
+```bash
+node espyal/build/cli.js scan /path/to/repository --queries ./espyal-queries --rules default
+```
+
+Espyal reads the snapshot on disk. It builds a graph and runs the selected rules without starting workflows, running scripts, or downloading workflow dependencies. `--rules default` selects the named rule set. Omitting `--rules` selects **all** rules in the pack.
+
+## Save results
+
+```bash
+node espyal/build/cli.js scan /path/to/repository --queries ./espyal-queries --rules default --format json -o findings.json
+node espyal/build/cli.js scan /path/to/repository --queries ./espyal-queries --rules default --format sarif -o findings.sarif
+```
+
+Use JSON for your own code and SARIF 2.1.0 for compatible reporting tools. The output can contain paths and snippets from the checkout. Choose where to store and share it accordingly.
+
+Next, [interpret findings and evidence paths](../guides/results.mdx), [generate a graph](../guides/graph.md), or [automate scans](../integrations/ci.mdx).
+
+## Start with a hosted scan
+
+<CloudCard placement="quickstart" title="Enroll a GitHub repository">
+  Open Espyal Cloud, sign in, and review the plan for your organization. Connect the GitHub App where required, enroll the repository, then open its scan to track progress and review findings.
+</CloudCard>

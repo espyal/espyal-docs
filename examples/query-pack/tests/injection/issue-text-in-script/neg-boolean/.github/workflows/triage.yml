@@ -1,0 +1,6 @@
+on: issues
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "bug=${{ contains(github.event.issue.title, 'bug') }}"

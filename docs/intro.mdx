@@ -1,0 +1,24 @@
+---
+slug: /intro
+title: Get started with Espyal
+description: Scan GitHub Actions locally, trace findings through workflows, and explore the Espyal graph and query pack.
+---
+
+import CloudCard from "@site/src/components/CloudLink";
+
+## Follow data through GitHub Actions
+
+Espyal builds a graph of your repository's workflows, local actions, supported Bash and JavaScript, and runner resources. It connects a value to the places it reaches, even when its source and use are in different files. The engine builds and traverses the graph. The separately versioned security query pack defines what to report.
+
+## Quick start
+
+- [Install the engine and query pack](getting-started/installation.mdx) to scan locally or run Espyal in your own infrastructure.
+- [Scan your first repository](getting-started/quickstart.mdx), then [read the evidence](guides/results.mdx) or [inspect the graph](guides/graph.md).
+- [Browse security rules](security-rules/index.mdx) to see how detections are defined.
+- [Integrate with Node.js](api/index.md), [use the CLI](reference/cli-overview.md), or [create a reusable query pack](queries/develop-a-pack.md).
+- [Read the project overview](project/index.md) and [evaluation summary](evaluation/summary.mdx).
+- [Check supported technologies](project/support.md) and [known limitations](limitations.md).
+
+<CloudCard placement="intro" title="Start with a hosted scan">
+  Espyal Cloud connects to GitHub and manages scanning, pull request feedback, and findings. <a href="/oss-vs-cloud">Compare OSS and Cloud</a>.
+</CloudCard>

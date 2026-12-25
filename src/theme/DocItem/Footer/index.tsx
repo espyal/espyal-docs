@@ -5,7 +5,7 @@ import CloudCard from "../../../components/CloudLink";
 
 export default function DocFooter(props: ComponentProps<typeof Original>) {
     const { id } = useDoc().metadata;
-    const semantic = ["architecture/overview", "architecture/data-flow", "semantics/github-actions"].includes(id);
+    const semantic = ["architecture/data-flow", "semantics/github-actions"].includes(id);
     return <>
         {semantic && <CloudCard placement="semantics" title="See how semantic analysis appears in Cloud" label="Explore semantic analysis">
             Follow values through workflow files, actions, and scripts to see the evidence attached to a finding.

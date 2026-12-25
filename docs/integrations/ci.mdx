@@ -1,0 +1,32 @@
+---
+title: Scan in your own CI
+description: Run Espyal in a self-managed pipeline and gate on findings using JSON or publish SARIF.
+---
+
+import CloudCard from "@site/src/components/CloudLink";
+
+Set up the [pinned engine and query pack](../getting-started/installation.mdx) in a tools directory outside the checkout you scan. Provision the tools from trusted sources, especially for jobs that process pull requests. Give the scanner read access to the target checkout, and keep publishing credentials separate from jobs that can run untrusted code.
+
+The following Bash step runs from the tools directory. Set `TARGET_CHECKOUT` and `OUTPUT_DIR` to the checkout to analyze and an existing writable directory for reports.
+
+```bash
+set -eu
+node espyal/build/cli.js scan "$TARGET_CHECKOUT" --queries ./espyal-queries \
+  --rules default --format json -o "$OUTPUT_DIR/findings.json"
+node --input-type=module - "$OUTPUT_DIR/findings.json" <<'JS'
+import { readFileSync } from 'node:fs';
+const { findings } = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+if (findings.some(({ severity }) => severity === 'critical' || severity === 'high')) {
+  console.error('Espyal found a critical or high severity finding. Review findings.json.');
+  process.exitCode = 1;
+}
+JS
+```
+
+A successful scan exits zero even with findings, so the example applies its own policy. A scan error stops the step before the gate. Publish `findings.json` as a restricted CI artifact using your CI platform's artifact mechanism, including on gate failure if needed. To use a SARIF consumer, generate `findings.sarif` with `--format sarif` and upload it in a separate reporting step with the consumer's required permissions. Start from advisory reporting if you need to establish a baseline and review expected findings.
+
+Set up push, pull request, or scheduled triggers in your CI provider. Maintain the tool versions, runner capacity, scan policy, and result storage alongside the pipeline.
+
+<CloudCard placement="ci" title="Use a managed GitHub integration" label="See GitHub integration">
+  Espyal Cloud runs the scanner and reports findings through GitHub pull request checks and annotations. Check plans for scan triggers, schedules, and reporting options.
+</CloudCard>

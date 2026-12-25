@@ -1,0 +1,20 @@
+---
+title: Contribute to Espyal
+description: Find the MIT-licensed Espyal components and learn how to propose improvements or report problems.
+---
+
+import ReleaseLinks from "@site/src/components/ReleaseLinks";
+
+The engine and query pack are separate MIT-licensed projects. A change to parsing, graph construction, or traversal belongs in the engine. A change to a detection rule belongs in the pack.
+
+<ReleaseLinks />
+
+## Propose a change
+
+- For engine changes, include a minimal input, expected graph or output, and a test at the relevant model boundary. Run the engine build, lint, and tests.
+- For rules, preserve existing IDs, document severity and remediation, and add positive, negative, and patched controls. Follow the [query authoring guide](queries/authoring.md).
+- For documentation, use examples that can run against the cited versions and keep existing links working.
+
+## Report a problem
+
+For ordinary bugs, include the component versions, the expected behavior, and a minimal shareable example. Remove secrets and customer source. Use the project's private reporting channel for suspected vulnerabilities once its security policy is published.

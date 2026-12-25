@@ -1,0 +1,25 @@
+---
+title: Install Espyal
+description: Build the Espyal 0.2.0 CLI from source and load the compatible 0.4.0 security query pack.
+---
+
+import SourceInstall from "@site/src/components/SourceInstall";
+import CloudCard from "@site/src/components/CloudLink";
+
+[Run Espyal locally](#run-espyal-locally) · [Get started with Espyal Cloud](#use-espyal-cloud)
+
+## Run Espyal locally
+
+Use Node.js **22.18 or newer**, npm, and Git for source checkouts. Use a platform supported by the engine's embedded LadybugDB dependency. The source build needs access to its locked npm dependencies or a populated npm cache. Espyal uses a local embedded database and does not need a database server.
+
+This guide uses **engine 0.2.0** and **query pack 0.4.0**. Keep the two checkouts outside the repository you intend to scan. The query pack is loaded directly from its checkout and needs no dependency installation for scanning.
+
+<SourceInstall />
+
+The CLI prints the engine version and lists the pack's rules. Continue to the [first scan](quickstart.mdx) from the same directory. For newer releases, see [configuration and upgrades](../guides/configuration.mdx).
+
+## Use Espyal Cloud
+
+<CloudCard placement="install" title="Start without installing the CLI">
+  Sign in to Espyal Cloud, connect GitHub, and select a repository to scan. Check <a href="https://app.espyal.com/pricing">current plans</a> for repository eligibility and scanning options.
+</CloudCard>

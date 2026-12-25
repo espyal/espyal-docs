@@ -1,0 +1,8 @@
+{
+    "name": "example-queries",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "files": ["lib", "rules"],
+    "espyal": { "queryApi": 1, "graphSchema": [7] }
+}

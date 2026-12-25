@@ -1,0 +1,117 @@
+---
+title: Detection evaluation
+description: Espyal's detection results on development sets and independently written test corpora, compared with 11 other GitHub Actions scanners.
+---
+
+Espyal 0.2.0 with espyal-queries 0.4.0 was measured against 11 other scanners on a corpus that its developers had not
+seen. It detected 22 of 36 vulnerable workflows, the most of the tools tested. Its lead over the strongest other scanner
+is **not statistically significant**, and 7 of the 36 fixed workflows were still flagged.
+
+## Results on the unseen corpus
+
+The corpus has 36 pairs of a vulnerable repository and its fixed version, plus 8 benign repositories with 23 decoys: lines
+that look dangerous but are not. It was sealed until the engine and the rules were frozen, then scored once.
+
+- **Detected**: a finding of a matching category at the labelled location (strict matching).
+- **Fixed version flagged**: the same location is still reported after the fix. It counts as a false positive.
+- **Told apart**: detected, and the fixed version is not flagged. For each tool, the better of its configurations counts.
+
+| Tool | Configuration | Detected (of 36) | Fixed version flagged | Precision | Recall | F1 | Told apart | Decoys flagged (of 23) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Espyal 0.2.0** | default | **22** | 7 | 0.759 | 0.611 | 0.677 | 15 | 0 |
+| Espyal 0.1.0 | default | 18 | 7 | 0.720 | 0.500 | 0.590 | 11 | 0 |
+| zizmor | extended | 18 | 7 | 0.720 | 0.500 | 0.590 | 12 | 3 |
+| zizmor | default | 17 | 5 | 0.773 | 0.472 | 0.586 | 12 | 3 |
+| sisakulint | default, extended | 17 | 5 | 0.773 | 0.472 | 0.586 | 13 | 3 |
+| octoscan | default, extended | 14 | 11 | 0.560 | 0.389 | 0.459 | 4 | 6 |
+| CodeQL | extended | 12 | 2 | 0.857 | 0.333 | 0.480 | 10 | 2 |
+| CodeQL | default | 10 | 2 | 0.833 | 0.278 | 0.417 | 10 | 2 |
+| Semgrep | default, extended | 7 | 2 | 0.778 | 0.194 | 0.311 | 5 | 1 |
+| plumber | default | 7 | 1 | 0.875 | 0.194 | 0.318 | 6 | 2 |
+| poutine | default | 7 | 5 | 0.583 | 0.194 | 0.291 | 2 | 0 |
+| KICS | default | 5 | 1 | 0.833 | 0.139 | 0.238 | 4 | 0 |
+| Scorecard | default, extended | 5 | 2 | 0.714 | 0.139 | 0.233 | 3 | 1 |
+| actionlint | default | 3 | 0 | 1.000 | 0.083 | 0.153 | 3 | 0 |
+| Checkov | default | 1 | 0 | 1.000 | 0.028 | 0.054 | 1 | 0 |
+
+Told-apart and decoy counts are per tool, not per configuration. Several of these tools cover other problems or platforms and
+do not aim at all of the categories tested.
+
+### How strong is the evidence?
+
+- **Against the best other scanner** (sisakulint: 13 told apart, Espyal: 15), Espyal alone was right on 5 cases and
+  sisakulint alone on 3. Exact McNemar test: p = 0.727. There is no evidence of a difference.
+- **Against Espyal 0.1.0**, 4 more cases were told apart and none were lost: p = 0.125. The improvement is suggestive,
+  not established.
+- **As an addition to other tools**: the 11 scanners together told 18 of 36 cases apart. With Espyal, 21.
+
+### What Espyal missed
+
+- Two detections that are new in 0.2.0 also flag the fixed version: an untrusted checkout in a job that holds no privilege, and a
+  checkout made by a shell command into a subdirectory.
+- The rules `permissions/excessive-permissions` and `artifacts/untrusted-artifact-published` found none of this
+  corpus's two excessive-permission and two artifact cases. zizmor found both excessive-permission cases.
+- Six more cases were missed, each the only one of its [category](../queries/metadata.md#taxonomy-codes): argument injection,
+  prompt injection into an AI agent, a mutable transitive or runtime dependency, a known-vulnerable action version, a
+  secret disclosed through logs, caches or outputs, and an over-broad secret exposure. The rule for known-vulnerable
+  versions is outside the `default` set that was tested.
+
+## Development sets
+
+These three sets were inspected while the rules were being improved. They show what changed, **not** how Espyal performs on
+unseen code.
+
+| Set | Cases | F1, 0.1.0 | F1, 0.2.0 | Fixed versions flagged, 0.1.0 | Fixed versions flagged, 0.2.0 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Main | 86 | 0.752 | 0.910 | 17 | 5 |
+| Held-out | 15 | 0.593 | 0.867 | 4 | 2 |
+| First blinded | 33 | 0.549 | 0.853 | 4 | 2 |
+
+F1 rose by 0.158 on the main set but by 0.087 on the unseen corpus: the gains carried over only in part.
+
+## Results for 0.1.0
+
+At the time of the 0.1.0 measurement, the first blinded corpus was unseen. The main and held-out sets were visible during
+rule development.
+
+| Corpus | Cases | Detected | Fixed version flagged | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Main | 86 | 62 | 17 | 0.785 | 0.721 | 0.752 |
+| Held-out | 15 | 8 | 4 | 0.667 | 0.533 | 0.593 |
+| First blinded | 33 | 14 | 4 | 0.778 | 0.424 | 0.549 |
+
+On the first blinded corpus Espyal tied sisakulint at 14 of 33, and zizmor's extended configuration detected 15. Adding
+Espyal to the 11 scanners raised their combined detections from 22 to 23 and did not add to the 17 cases they told apart. That
+experiment did not establish a general advantage.
+
+## Speed and memory
+
+Espyal is slower than every tool tested except CodeQL. On the unseen corpus, with small repositories on a shared host, the median scan
+took 33 seconds and 578 MB of memory. CodeQL took 47–51 seconds, Semgrep and Checkov 10–15 seconds, and the other scanners
+1–2.5 seconds. Most of Espyal's time is fixed cost for loading the rules, not repository size. Shared-host timings are
+indicative only.
+
+## Method
+
+1. The engine (`2592d56`), the pack (`83a5a11`) and the scoring rules were frozen.
+2. The sealed corpus was opened and its hashes checked.
+3. Every tool ran once per repository and configuration, offline, with no repository settings available. The Espyal
+   runs used the `default` rule set. The run was interrupted twice when the shared host ran out of memory; the
+   interrupted part was repeated in full.
+4. A location matcher compared findings with the labels. The rule-to-category map was fixed before scoring.
+
+Nothing was changed after the corpus was opened. Precision counts a flagged fixed version as the false positive; findings
+elsewhere in a repository are not scored.
+
+## Limitations
+
+- **Small and synthetic.** 36 cases are too few to separate tools with similar results, and they are not a random sample
+  of real workflows.
+- **Written and labelled by AI agents.** The author of the unseen corpus worked from public documentation without access
+  to Espyal. No human validated the labels, and some are debatable.
+- **Repository settings are out of scope**, as are categories that depend on them.
+- **Time-specific.** Platform behavior, action versions and the scanners themselves change.
+- **Not independently reproducible yet.** The corpora and scoring tools are not public. Treat these as the project's own
+  results.
+
+To judge Espyal on your own workflows, [scan locally](../getting-started/quickstart.mdx) or use the hosted option below.

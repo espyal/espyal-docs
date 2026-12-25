@@ -1,0 +1,18 @@
+---
+title: Read findings and evidence
+description: Interpret Espyal severity, confidence, status, and paths from sources to sinks.
+---
+
+import CloudCard from "@site/src/components/CloudLink";
+
+1. Start at the reported `file:line:column` and read the matching rule's condition and remediation.
+2. Trace the source and sink through the evidence. A flow path shows how a value reached the reported operation. Read edge channels, conditions, and call sites to distinguish data passed as an argument or environment value from code text. Graph rules can report locations and relationship evidence without a flow path.
+3. Review the finding in the exact scanned snapshot. Confirm workflow triggers, checkout identity, permissions, and any surrounding assumptions. After a fix, scan the updated snapshot with the same rule selection.
+
+**Severity** is the rule's impact classification. **Confidence** reflects the evidence the analyzer found. **Status** records the analyzer's classification of the match. A finding marked confirmed means the rule saw its required evidence under the model. Review the [result schema](../queries/execution-api.md#result-schema) for fields, enumerations, and machine-readable output.
+
+Read counters for unknown flows and traversal bounds alongside the findings. Incomplete paths and rule errors can leave coverage gaps. A zero-finding scan is one observation about the chosen snapshot and rules. Espyal findings are advisory.
+
+<CloudCard placement="results" title="Keep investigation history across scans" label="Explore findings and remediation">
+  Cloud tracks findings across repository scans and brings evidence, review status, and remediation work into one dashboard. Available actions depend on the plan.
+</CloudCard>

@@ -1,0 +1,35 @@
+import type { EsqBarrier, EsqSelector } from "espyal/query";
+
+/** Issue and comment text: anyone who can open an issue controls it. */
+export const issueText: EsqSelector = {
+    cypher: `MATCH (n:Node {type: 'ContextProperty'})
+WHERE n.name IN ['github.event.issue.title', 'github.event.issue.body', 'github.event.comment.body']
+RETURN n.id AS id, n.name AS kind`,
+};
+
+/** A ${{ }} expression whose value becomes part of a run: script's text. */
+export const scriptText: EsqSelector = {
+    cypher: `MATCH (e:Node {type: 'Expression'})-[r:FLOWS_TO]->(:Node {type: 'Script'})
+WHERE r.props CONTAINS '"channel":"command-text"'
+RETURN DISTINCT e.id AS id, 'script text' AS kind`,
+};
+
+/** Values computed only by a comparison or a function such as contains(). */
+export const booleans: EsqBarrier = {
+    cypher: `MATCH (n:Node)
+WHERE EXISTS { MATCH (:Node)-[:FLOWS_TO]->(n) }
+  AND NOT EXISTS { MATCH (:Node)-[r:FLOWS_TO]->(n) WHERE NOT r.props CONTAINS '"kind":"predicate"' }
+RETURN n.id AS id`,
+    reason: "the value is true or false, not the issue's text (GitHub Docs, Evaluate expressions)",
+};
+
+/** The condition of the step that holds the sink: a guard, so it lowers confidence but does not suppress. */
+export const stepCondition = `MATCH (s:Node {id: $sink}), (st:Node {type: 'Step'})-[:HAS_CONDITION]->(c:Node)
+WHERE st.file = s.file AND st.startOffset <= s.startOffset AND st.endOffset >= s.endOffset
+RETURN c.id AS id, 'guard' AS kind, c.value AS text`;
+
+/** Drops a finding in a file whose workflow has no issue or comment trigger: the field is empty there. */
+export const noIssueEvent = `MATCH (s:Node {id: $sink}), (w:Node {type: 'Workflow'})
+WHERE w.file = s.file
+  AND NOT EXISTS { MATCH (w)-[:HAS_TRIGGER]->(t:Node) WHERE t.name IN ['issues', 'issue_comment', 'workflow_call'] }
+RETURN w.id AS id`;

@@ -1,0 +1,7 @@
+on: issues
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - if: github.actor == 'example-maintainer'
+        run: echo "${{ github.event.issue.title }}"

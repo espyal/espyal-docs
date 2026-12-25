@@ -1,0 +1,20 @@
+---
+title: Troubleshooting and performance
+description: Resolve installation, query pack, and incomplete scan issues.
+---
+
+import CloudCard from "@site/src/components/CloudLink";
+
+| Symptom | What to check |
+| --- | --- |
+| The CLI or native database dependency fails to load | Check Node.js against the engine requirements and run the locked installation on the same platform where you scan. |
+| No usable query pack | Pass the path to the pack's directory and check that its real path is outside the input repository. Compare query API and graph schema versions. |
+| Graph database already exists | Choose a new output path or explicitly use `graph generate --force` when you intend to replace it. |
+| The scan errors or seems incomplete | Check exit status, parse diagnostics, unknown flow, and bounds. Check whether the language, action revision, and workflow feature are modeled. |
+| A run takes more time or memory than expected | Add `--timings` to see which phase dominates and the measured peak RSS. Compare a representative snapshot and rule selection before setting runner limits. |
+
+See the [CLI exit codes](../reference/cli.md#exit-codes), [semantic limitations](../limitations.md), and [evaluation methodology](../evaluation/summary.mdx).
+
+<CloudCard placement="troubleshooting" title="Move scan operations off your runner" label="Explore managed scanning">
+  Cloud runs scans and handles the GitHub integration. Check plans if you need scheduled scans or other automation.
+</CloudCard>

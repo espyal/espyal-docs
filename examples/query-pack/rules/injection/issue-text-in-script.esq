@@ -1,0 +1,22 @@
+import type { EsqFlowRule } from "espyal/query";
+import { booleans, issueText, noIssueEvent, scriptText, stepCondition } from "../../lib/workflow.esq";
+
+export default {
+    id: "injection/issue-text-in-script",
+    kind: "flow",
+    name: "Issue text expanded into a script",
+    message: "Issue or comment text becomes part of a shell script",
+    description: "GitHub substitutes the expression before the shell parses the script, so the text can add commands.",
+    invariant: "Text written by an outside user never becomes part of the code a workflow runs.",
+    severity: "high",
+    remediation: "Pass the value through env: and read it as a quoted shell variable.",
+    references: ["https://docs.github.com/en/actions/concepts/security/script-injections"],
+    cwe: ["CWE-78"],
+    ruleset: ["default"],
+    sources: issueText,
+    sinks: scriptText,
+    barriers: [booleans],
+    interceptors: [stepCondition],
+    exclusions: [noIssueEvent],
+    unknowns: ["external-input", "unresolved-script"],
+} satisfies EsqFlowRule;

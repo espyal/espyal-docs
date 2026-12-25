@@ -1,0 +1,33 @@
+---
+title: Espyal OSS vs. Espyal Cloud
+description: Compare local Espyal scans with managed GitHub onboarding, checks, finding triage, and collaboration in Espyal Cloud.
+---
+
+import CloudCard, { CloudLink } from "@site/src/components/CloudLink";
+
+Choose **Espyal OSS** when you want to inspect or extend the graph, run scans locally, or own the pipeline and data. Choose **Espyal Cloud** when you want Espyal analysis with GitHub onboarding, managed scans, and finding management.
+
+Both use the same underlying analysis technology. The selected engine and pack versions, rule selection, and available repository context determine what is analyzed. Compare like-for-like scans using the same inputs and rules.
+
+| Capability | Espyal OSS | Espyal Cloud |
+| --- | --- | --- |
+| Installation and local scanning | Node.js CLI, source checkout, and chosen query pack | Hosted scans from an enrolled GitHub repository |
+| Engine and security rules | Inspect the graph, select rules, and load compatible packs | Espyal analysis with a managed release and plan-dependent rule policy |
+| Infrastructure | Run on your machine or your own runners | Managed scanning and queued jobs |
+| Repository onboarding | Point the CLI at a checkout | Enroll GitHub repositories with the Cloud onboarding flow |
+| Pull request checks and annotations | Run the CLI in CI and publish results using your own workflow | GitHub integration, with reporting options by plan |
+| Continuous and scheduled scanning | Configure push, pull request, or timer triggers in your CI | Managed event-driven scans and plan-dependent schedules |
+| Finding history and triage | Store exports and implement tracking as needed | Persistent findings, review states, and plan-dependent history and triage tools |
+| Graph inspection and visualization | Inspect the database, trace flows, query, and export JSON or DOT | Workflow maps and finding evidence views where included |
+| Custom rules | Load a compatible `.esq` pack outside the target checkout | Organization policy packs and rule selection on eligible plans |
+| API access | CLI and local query module | Hosted API access where included |
+| Organization and collaboration | Integrate with your own identity, review, and storage tools | Organization membership, comments, and plan-dependent team features |
+| Integrations | Build from CLI exports or the query API | Managed GitHub integration plus plan-dependent integrations |
+| Data control | You control where source, graphs, and outputs are stored | Review GitHub access, scan isolation, retention, and other data handling on [Cloud security](https://app.espyal.com/security) |
+| Cost | MIT license. You provide compute, storage, and maintenance. | See <CloudLink placement="comparison-pricing">current Cloud plans</CloudLink> for costs and eligibility, including Community availability. |
+
+[Install Espyal locally](getting-started/installation.mdx)
+
+<CloudCard placement="comparison" title="Start with a hosted repository scan">
+  Choose a plan, enroll a GitHub repository, and review its first scan in the dashboard.
+</CloudCard>

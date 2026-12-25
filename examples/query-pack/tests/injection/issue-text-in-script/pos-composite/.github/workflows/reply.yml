@@ -1,0 +1,9 @@
+on: issue_comment
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: ./.github/actions/say
+        with:
+          text: ${{ github.event.comment.body }}

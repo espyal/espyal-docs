@@ -1,3 +1,4 @@
+import { cloudHref } from "./src/cloud.ts";
 import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
 
@@ -15,6 +16,7 @@ const terminal = {
 const config: Config = {
     title: "Espyal",
     tagline: "Graph-based static analysis for CI/CD configuration",
+    customFields: { ossPublic: process.env.ESPYAL_OSS_PUBLIC === "1" },
     favicon: "img/favicon.png",
 
     url: "https://espyal.com",
@@ -30,6 +32,8 @@ const config: Config = {
         hooks: { onBrokenMarkdownLinks: "throw" },
     },
 
+    plugins: ["./src/plugins/search.ts"],
+
     presets: [
         [
             "@docusaurus/preset-classic",
@@ -43,13 +47,17 @@ const config: Config = {
 
     themeConfig: {
         image: "img/social.png",
+        metadata: [{ name: "referrer", content: "strict-origin-when-cross-origin" }],
         navbar: {
             title: "Espyal",
             logo: { alt: "Espyal logo", src: "img/logo.png" },
             items: [
                 { type: "docSidebar", sidebarId: "docs", position: "left", label: "Docs" },
-                { to: "/reference/cli", label: "CLI", position: "left" },
-                { to: "/roadmap", label: "Roadmap", position: "left" },
+                { to: "/security-rules", label: "Security rules", position: "left" },
+                { to: "/oss-vs-cloud", label: "OSS vs. Cloud", position: "left" },
+                ...(process.env.ESPYAL_OSS_PUBLIC === "1" ? [{ href: "https://github.com/espyal/espyal", label: "GitHub", position: "right" as const }] : []),
+                { to: "/search", label: "Search", position: "right" },
+                { href: cloudHref("navbar"), label: "Espyal Cloud", position: "right", className: "navbar-cloud" },
             ],
         },
         footer: {
@@ -59,7 +67,8 @@ const config: Config = {
                     title: "Start here",
                     items: [
                         { label: "Introduction", to: "/intro" },
-                        { label: "Architecture overview", to: "/architecture/overview" },
+                        { label: "Install Espyal", to: "/getting-started/installation" },
+                        { label: "Contributing", to: "/contributing" },
                         { label: "Known limitations", to: "/limitations" },
                     ],
                 },
@@ -69,6 +78,17 @@ const config: Config = {
                         { label: "Graph schema", to: "/reference/graph-schema" },
                         { label: "Node types", to: "/reference/node-types" },
                         { label: "Relationships", to: "/reference/relationships" },
+                    ],
+                },
+                {
+                    title: "Espyal Cloud",
+                    items: [
+                        { label: "Get started", href: cloudHref("footer-start") },
+                        { label: "Features", href: cloudHref("footer-features") },
+                        { label: "Pricing", href: cloudHref("footer-pricing") },
+                        { label: "Security and data handling", href: cloudHref("footer-security") },
+                        { label: "GitHub integration", href: cloudHref("footer-github") },
+                        { label: "Sign in", href: cloudHref("footer-signin") },
                     ],
                 },
             ],

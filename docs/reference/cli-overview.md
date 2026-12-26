@@ -3,7 +3,7 @@ title: Command line reference
 description: Find Espyal scan, graph, and rule commands, output formats, and exit codes.
 ---
 
-The [installation guide](../getting-started/installation.mdx) uses the source entry point `node espyal/build/cli.js`. An installation that puts the executable on your PATH can use `espyal` directly.
+The [installation guide](../getting-started/installation.mdx) uses the source entry point `espyal`. An installation that puts the executable on your PATH can use `espyal` directly.
 
 | Task | Commands and options |
 | --- | --- |

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
-import { checkCypher, loadQueryPack, openRepository, runRules, selectRules } from "espyal";
+import { checkCypher, loadQueryPack, openRepository, runRules, selectRules } from "@espyal/espyal";
 
 const root = import.meta.dirname;
 const pack = await loadQueryPack(root);

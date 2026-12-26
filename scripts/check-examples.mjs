@@ -22,8 +22,8 @@ if (!quoted) throw new Error("no quoted example found");
 const dir = mkdtempSync(join(tmpdir(), "espyal-examples-"));
 try {
     cpSync(pack, dir, { recursive: true });
-    mkdirSync(join(dir, "node_modules"));
-    symlinkSync(resolve(process.argv[2]), join(dir, "node_modules/espyal"));
+    mkdirSync(join(dir, "node_modules/@espyal"), { recursive: true });
+    symlinkSync(resolve(process.argv[2]), join(dir, "node_modules/@espyal/espyal"));
     execFileSync(process.execPath, ["test.mjs"], { cwd: dir, stdio: "inherit" });
 } finally {
     rmSync(dir, { recursive: true });

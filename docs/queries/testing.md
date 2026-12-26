@@ -36,15 +36,15 @@ Keep the tests outside `rules/` and `lib/`, and keep `test.mjs` and `tests/` out
 
 ## Run them
 
-This runner uses only the public API. It needs `espyal` to resolve from the pack, for example with
-`npm install --save-dev file:../espyal` next to an engine checkout.
+This runner uses only the public API. Install the engine in the pack with
+`npm install --save-dev @espyal/espyal`.
 
 ```js title="test.mjs"
 // Runs each rule on tests/<rule id>/<case>/: a pos-* case must be reported, a neg-* case must not.
 import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
-import { checkCypher, loadQueryPack, openRepository, runRules, selectRules } from "espyal";
+import { checkCypher, loadQueryPack, openRepository, runRules, selectRules } from "@espyal/espyal";
 
 const root = import.meta.dirname;
 const pack = await loadQueryPack(root);
@@ -108,7 +108,7 @@ espyal graph generate tests/injection/issue-text-in-script/pos-title -o case.db 
 Run a selector against it. Rows are plain objects:
 
 ```js title="select.mjs"
-import { GraphDb } from "espyal";
+import { GraphDb } from "@espyal/espyal";
 
 const db = await GraphDb.open("case.db");
 try {

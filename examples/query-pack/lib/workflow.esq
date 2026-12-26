@@ -1,4 +1,4 @@
-import type { EsqBarrier, EsqSelector } from "espyal/query";
+import type { EsqBarrier, EsqSelector } from "@espyal/espyal/query";
 
 /** Issue and comment text: anyone who can open an issue controls it. */
 export const issueText: EsqSelector = {

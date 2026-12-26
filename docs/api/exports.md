@@ -1,9 +1,9 @@
 ---
 title: Package exports and types
-description: Inventory of the package root and query module exports in Espyal 0.2.0.
+description: Inventory of the package root and query module exports in Espyal 0.3.0.
 ---
 
-These are the names declared by the Espyal 0.2.0 entry points. The emitted TypeScript declarations are the signature authority for host code. The grouping below separates developer-facing operations from low-level helpers that are coupled to analyzer implementation.
+These are the names declared by the Espyal 0.3.0 entry points. The emitted TypeScript declarations are the signature authority for host code. The grouping below separates developer-facing operations from low-level helpers that are coupled to analyzer implementation.
 
 ## Package root
 
@@ -13,7 +13,7 @@ These are the names declared by the Espyal 0.2.0 entry points. The emitted TypeS
 | [Graph generation and access](graph.md) | `Graph`, `GraphDb`, `FlowGraph`, `buildGraph`, `discover`, `generate`, `repositoryFiles`, `exportGraph`, `inspect`, `stats`, `toDot` | `Source`, `Boundary`, `FlowPath`, `TraceOptions`, `TraceResult` |
 | [Rules and results](../queries/execution-api.md) | `resolvePack`, `readManifest`, `loadQueryPack`, `selectRules`, `QueryPackError`, `validateRules`, `cypherProblem`, `cypherParams`, `checkCypher`, `openRepository`, `runRules`, `confidence`, `CONFIDENCE`, `formatText`, `toJson`, `toSarif` | `QueryPack`, `QueryTarget`, `RunOptions` |
 
-The root also re-exports every symbol from `espyal/query`.
+The root also re-exports every symbol from `@espyal/espyal/query`.
 
 ### Low-level exports
 

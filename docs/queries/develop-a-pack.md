@@ -3,7 +3,7 @@ title: Create and distribute a query pack
 description: Write a data-only Espyal rule, validate its selectors, test a fixed control, and package the result.
 ---
 
-A query pack is a directory with a manifest and one or more `.esq` rules. These examples use Espyal 0.2.0, query API 1, and graph schema 7. Work from the directory above your engine checkout, pack, and test checkouts.
+A query pack is a directory with a manifest and one or more `.esq` rules. These examples use Espyal 0.3.0, query API 1, and graph schema 7. Work from the directory above `my-pack`.
 
 ## Define the pack
 
@@ -22,7 +22,7 @@ Create `my-pack/package.json` with these fields.
 Save the following as `my-pack/rules/policy/no-write-all.esq`. This graph rule reports an explicit workflow or job policy that grants all write scopes.
 
 ```ts
-import type { EsqGraphRule } from "espyal/query";
+import type { EsqGraphRule } from "@espyal/espyal/query";
 
 export default {
     id: "policy/no-write-all",
@@ -57,9 +57,9 @@ jobs:
 ```
 
 ```bash
-node espyal/build/cli.js rules explain policy/no-write-all --queries ./my-pack
-node espyal/build/cli.js scan ./positive --queries ./my-pack --rules default --format json -o positive.json
-node espyal/build/cli.js scan ./fixed --queries ./my-pack --rules default --format json -o fixed.json
+espyal rules explain policy/no-write-all --queries ./my-pack
+espyal scan ./positive --queries ./my-pack --rules default --format json -o positive.json
+espyal scan ./fixed --queries ./my-pack --rules default --format json -o fixed.json
 ```
 
 Assert that the positive case has one unsuppressed finding with the rule ID and the location of the permission declaration, and that the fixed case has zero. Check `errors` in both results. A match itself does not change the scan's exit code. Add a negative control for adjacent behavior that should remain allowed, and test declaration placement at both workflow and job scope.

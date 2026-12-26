@@ -69,7 +69,7 @@ export default function Home() {
                             <li><code className={styles.node}>EnvironmentEntry TOKEN</code><span className={styles.edge}>Local JavaScript action · environment binding</span></li>
                             <li><code className={styles.node}>CallExpression</code><span className={styles.edge}>.github/actions/a/index.js:1:1 · log call</span></li>
                         </ol>
-                        <figcaption className={styles.findingCaption}>An Espyal 0.2.0 finding with eight evidence hops. <Link to="/guides/secret-log-example">Reproduce the example and fix it</Link>.</figcaption>
+                        <figcaption className={styles.findingCaption}>An Espyal 0.3.0 finding with eight evidence hops. <Link to="/guides/secret-log-example">Reproduce the example and fix it</Link>.</figcaption>
                     </figure>
                 </section>
 
@@ -111,11 +111,11 @@ export default function Home() {
                     <div className={styles.split}>
                         <div>
                             <h2>Run your first scan</h2>
-                            <p>Build the engine from its pinned source and keep the query pack beside it. From the parent directory, scan a separate checkout with the default rule set.</p>
+                            <p>Install the CLI from npm and scan a checkout. Espyal downloads its rules on first use and keeps them up to date.</p>
                             <Link to="/getting-started/installation">Installation and requirements →</Link>
                         </div>
-                        <CodeBlock language="bash">{`node espyal/build/cli.js scan /path/to/repository \\
-  --queries ./espyal-queries --rules default`}</CodeBlock>
+                        <CodeBlock language="bash">{`npm install -g @espyal/espyal
+espyal scan /path/to/repository --rules default`}</CodeBlock>
                     </div>
                 </section>
 

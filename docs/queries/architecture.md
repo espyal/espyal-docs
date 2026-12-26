@@ -54,7 +54,7 @@ number of packs and rule selections:
 
 `espyal scan` and `espyal graph findings` run these steps:
 
-1. **Resolve the pack** (`resolvePack`): `--queries`, else `ESPYAL_QUERIES`, else an installed `espyal-queries`
+1. **Resolve the pack** (`resolvePack`): `--queries`, else `ESPYAL_QUERIES`, else the downloaded `espyal-queries`
    ([Installation](packages.md#pack-resolution)). A pack inside the scanned repository is refused.
 2. **Check the manifest** (`readManifest`): query API and graph schema ([Compatibility](compatibility.md)).
 3. **Evaluate the `.esq` modules** in a sandboxed child process and validate the exported rules

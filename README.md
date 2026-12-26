@@ -46,10 +46,12 @@ Add a line to `static/_redirects` when you move or remove a page.
 
 ## Deploy
 
-| Branch | Site                  | Command                |
-| ------ | --------------------- | ---------------------- |
-| `dev`  | docs.stage.espyal.com | `npm run deploy:stage` |
-| `main` | espyal.com            | `npm run deploy`       |
+Cloudflare builds and deploys on every push:
+
+| Branch | Site                  |
+| ------ | --------------------- |
+| `dev`  | docs.stage.espyal.com |
+| `main` | espyal.com            |
 
 Commit to `dev` and check the change on the staging site. To release it, fast-forward `main` to `dev`:
 `git push origin dev:main`. Do not commit to `main` directly.

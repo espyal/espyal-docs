@@ -4,7 +4,7 @@ sidebar_position: 4
 
 # Installation and development
 
-How Espyal finds a query pack, how to install one, and how to develop `espyal-queries` against a local Espyal.
+How Espyal finds and updates its query pack, how to use your own, and how to develop `espyal-queries` against a local Espyal.
 
 ## Pack resolution
 
@@ -14,14 +14,38 @@ How Espyal finds a query pack, how to install one, and how to develop `espyal-qu
 | --- | --- | --- |
 | 1 | `--queries <dir>` | a directory with the pack's `package.json` |
 | 2 | `ESPYAL_QUERIES` | same, from the environment |
-| 3 | an installed `espyal-queries` package | resolved with Node's module resolution **from espyal's own location** (`createRequire(import.meta.url).resolve("espyal-queries/package.json")`), so a package installed next to espyal, for example `node_modules/espyal-queries` beside `node_modules/espyal` |
+| 3 | `~/.espyal/espyal-queries` | the default pack, downloaded and updated by the CLI |
 
-Never from the current directory, never from the scanned repository, never downloaded. Without any of them the
-command exits 2:
+Never from the current directory and never from the scanned repository.
+
+### The downloaded pack
+
+Without `--queries` and `ESPYAL_QUERIES`, the CLI uses a snapshot of the `main` branch of
+[espyal-queries](https://github.com/espyal/espyal-queries):
+
+- **First use:** it downloads the branch to `~/.espyal/espyal-queries`, without the pack's tests.
+- **Every later use:** it reads `version.txt` on `main` and downloads the branch again if that version is higher than the
+  one in the local `version.txt`. A new download replaces the whole directory, so do not edit files there.
+- **When an update fails** (no network, a server error) or the new pack needs a newer Espyal, the local snapshot stays in
+  use and a line on stderr says so. Without a local snapshot the command exits 2:
 
 ```text
-[!] no query pack: pass --queries <dir>, set ESPYAL_QUERIES, or install espyal-queries next to espyal (nothing is downloaded)
+[!] cannot download espyal-queries to /home/me/.espyal/espyal-queries: fetch failed: getaddrinfo ENOTFOUND raw.githubusercontent.com. Pass a query pack with --queries <dir> or ESPYAL_QUERIES
 ```
+
+The requests go to `raw.githubusercontent.com` and `codeload.github.com`, and send nothing about the scanned repository.
+A directory with a `.git` inside is taken for your own checkout and is never replaced.
+
+Because the rules update on their own, two scans of the same commit can differ. Every result names the pack version
+(`pack.version`). For fixed rules, use a checkout:
+
+```bash
+git clone https://github.com/espyal/espyal-queries.git
+git -C espyal-queries checkout <commit>
+espyal scan /path/to/repository --queries ./espyal-queries
+```
+
+### Packs inside the scanned repository
 
 For `scan`, a pack whose real path is the scanned repository or inside it is refused, whichever of the three supplied
 it and also through a symlink ([Security](security.md#trust-model)):
@@ -30,20 +54,18 @@ it and also through a symlink ([Security](security.md#trust-model)):
 [!] refusing query pack test/fixtures/query-packs/basic: it is inside the scanned repository test/fixtures (query modules never come from analysed content)
 ```
 
-## Installing a pack
+## Using a pack of your own
 
 Loading a pack reads its `package.json` and evaluates its `rules/**/*.esq` (and the `lib/` files they import). `.esq`
 files import Espyal's types with `import type` only, so a pack needs no `node_modules` to be used; `npm install` in
 the pack is for development (tests, type-check, lint).
 
-Use the [source installation guide](../getting-started/installation.mdx) to obtain the compatible checkouts. From their parent directory:
+Keep the pack outside every repository you scan, and pass its directory:
 
 ```bash
-node espyal/build/cli.js rules list --queries ./espyal-queries
-node espyal/build/cli.js scan /path/to/repository --queries ./espyal-queries --format sarif
+espyal rules list --queries ./my-pack
+espyal scan /path/to/repository --queries ./my-pack --format sarif
 ```
-
-The package contents are `lib/`, `rules/`, `CHANGELOG.md` and `package.json`. Module resolution also supports a pack installed next to the engine. Keep the installation outside every repository you scan.
 
 ## Developing the pack
 
@@ -56,17 +78,18 @@ The package contents are `lib/`, `rules/`, `CHANGELOG.md` and `package.json`. Mo
 }
 ```
 
-Until Espyal is on npm the dependency is a `file:` link to a checkout next to the pack (npm installs it as the symlink
-`node_modules/espyal -> ../../espyal`); it will become a version range once Espyal is published. The link uses the
-checkout as it is, and the package's entry points are its build output (`espyal/package.json` `exports`:
-`"."` → `build/index.js`, `"./query"` → `build/query/api.js` with types `build/query/api.d.ts`). Build Espyal first, and
+The dependency is a `file:` link to an engine checkout next to the pack (npm installs it as the symlink
+`node_modules/espyal -> ../../espyal`), so the pack is tested with the engine you are working on. Its files import the
+types from `espyal/query`, the name of that link. The link uses the checkout's build output, so build Espyal first, and
 again after changing it:
 
 ```bash
-cd ../espyal && npm install && npm run build     # rm -rf build/ && tsc
-cd ../espyal-queries && npm install
+cd ../espyal && npm ci            # also builds
+cd ../espyal-queries && npm ci
 npm test
 ```
+
+In your own pack, `npm install --save-dev @espyal/espyal` and import from `@espyal/espyal/query`.
 
 Espyal's `prepare` script is `npm run build`. Both packages require Node.js 22.18 or newer (`engines`).
 
@@ -151,5 +174,5 @@ The query commands load the query runtime only when they run (dynamic imports in
 | Command | Result |
 | --- | --- |
 | `espyal graph generate / inspect / stats / flow / resources / export` | unchanged; no pack is looked for |
-| `espyal scan`, `espyal graph findings`, `espyal rules list`, `espyal rules explain` | exit 2 with the "no query pack" message |
+| `espyal scan`, `espyal graph findings`, `espyal rules list`, `espyal rules explain` | download the default pack; exit 2 if that fails and there is no downloaded pack |
 | library: `generate`, `GraphDb`, `FlowGraph`, … | unchanged |

@@ -5,12 +5,12 @@ sidebar_position: 3
 # Query execution API
 
 The runtime that loads query packs and runs their rules, and the schema of what it returns. Everything here is
-exported from the package root, `espyal` (`build/index.js`). The `espyal/query` entry
+exported from the package root, `@espyal/espyal` (`build/index.js`). The `@espyal/espyal/query` entry
 (`build/query/api.js`) holds the types for query authors and the constants of the API; it contains no runtime
 ([Typed vocabulary](authoring.md#typed-vocabulary)).
 
 ```js
-import { checkCypher, loadQueryPack, openRepository, resolvePack, runRules, selectRules, toSarif } from "espyal";
+import { checkCypher, loadQueryPack, openRepository, resolvePack, runRules, selectRules, toSarif } from "@espyal/espyal";
 
 const pack = await loadQueryPack(resolvePack("../espyal-queries", "./repo"));
 if (pack.errors.length) throw new Error(pack.errors.join("\n"));
@@ -34,14 +34,13 @@ This is what the CLI does, and what the pack's test runner does per test reposit
 ### `resolvePack(explicit?, scanned?, env?)`
 
 `resolvePack(explicit?: string, scanned?: string, env = process.env): string` returns the
-**real path** of the pack root to use: `explicit` (the CLI's `--queries`), else `env.ESPYAL_QUERIES`, else the directory
-of `espyal-queries/package.json` resolved from espyal's own module location (never from the current directory or a
-scanned repository). With `scanned`, a pack whose real path is that repository or inside it is refused, also through a
+**real path** of the pack root to use: `explicit` (the CLI's `--queries`), else `env.ESPYAL_QUERIES`, else
+`~/.espyal/espyal-queries`. It downloads nothing: the CLI does that before it calls `resolvePack`, so pass a directory if
+the CLI has not run on the machine. With `scanned`, a pack whose real path is that repository or inside it is refused, also through a
 symlink. Throws `QueryPackError`:
 
 ```text
-no query pack: pass --queries <dir>, set ESPYAL_QUERIES, or install espyal-queries next to espyal (nothing is downloaded)
-<dir>: not a directory. no query pack: …
+<dir>: not a directory. Pass a query pack with --queries <dir> or ESPYAL_QUERIES
 refusing query pack <dir>: it is inside the scanned repository <repo> (query modules never come from analysed content)
 ```
 
@@ -142,7 +141,7 @@ itself, `Record<UncertaintyKind, {cap: Confidence | null; possible: boolean}>` (
 
 ## Result schema
 
-All types are exported from `espyal/query`.
+All types are exported from `@espyal/espyal/query`.
 
 ### `EsqResult`
 

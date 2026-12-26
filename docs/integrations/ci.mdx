@@ -5,14 +5,13 @@ description: Run Espyal in a self-managed pipeline and gate on findings using JS
 
 import CloudCard from "@site/src/components/CloudLink";
 
-Set up the [pinned engine and query pack](../getting-started/installation.mdx) in a tools directory outside the checkout you scan. Provision the tools from trusted sources, especially for jobs that process pull requests. Give the scanner read access to the target checkout, and keep publishing credentials separate from jobs that can run untrusted code.
+[Install the engine](../getting-started/installation.mdx) at an exact version. By default each job downloads the newest rules from GitHub; for repeatable results, [pin the query pack](../guides/configuration.mdx#upgrade) in a directory outside the checkout you scan and pass it with `--queries`. Provision the tools from trusted sources, especially for jobs that process pull requests. Give the scanner read access to the target checkout, and keep publishing credentials separate from jobs that can run untrusted code.
 
-The following Bash step runs from the tools directory. Set `TARGET_CHECKOUT` and `OUTPUT_DIR` to the checkout to analyze and an existing writable directory for reports.
+In the following Bash step, set `TARGET_CHECKOUT` and `OUTPUT_DIR` to the checkout to analyze and an existing writable directory for reports.
 
 ```bash
 set -eu
-node espyal/build/cli.js scan "$TARGET_CHECKOUT" --queries ./espyal-queries \
-  --rules default --format json -o "$OUTPUT_DIR/findings.json"
+espyal scan "$TARGET_CHECKOUT" --rules default --format json -o "$OUTPUT_DIR/findings.json"
 node --input-type=module - "$OUTPUT_DIR/findings.json" <<'JS'
 import { readFileSync } from 'node:fs';
 const { findings } = JSON.parse(readFileSync(process.argv[2], 'utf8'));

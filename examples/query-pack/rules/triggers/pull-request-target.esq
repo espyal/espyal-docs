@@ -1,4 +1,4 @@
-import type { EsqGraphRule } from "espyal/query";
+import type { EsqGraphRule } from "@espyal/espyal/query";
 
 export default {
     id: "triggers/pull-request-target",

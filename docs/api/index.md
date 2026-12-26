@@ -3,12 +3,12 @@ title: Use Espyal from Node.js
 description: Choose the versioned query contract or the Node.js library entry point for graph and scan tooling.
 ---
 
-This reference describes **Espyal 0.2.0**, query API **1**, and graph schema **7**. Use the same engine and pack versions when comparing or reproducing results.
+This reference describes **Espyal 0.3.0**, query API **1**, and graph schema **7**. Use the same engine and pack versions when comparing or reproducing results.
 
 | Entry point | Use |
 | --- | --- |
 | `espyal` | Host code that builds graphs, opens databases, loads packs, runs rules, and formats results. |
-| `espyal/query` | Query declarations and types. Use `import type` inside `.esq` files. Host code can also import the constants as values. |
+| `@espyal/espyal/query` | Query declarations and types. Use `import type` inside `.esq` files. Host code can also import the constants as values. |
 | `espyal/package.json` | Package metadata, including the engine version. |
 | CLI `espyal` | Subprocess integrations, local scans, and graph commands. |
 

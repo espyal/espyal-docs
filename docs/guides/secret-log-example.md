@@ -34,13 +34,13 @@ runs:
 console.log(JSON.stringify({ auth: `Bearer ${process.env.TOKEN}` }));
 ```
 
-Run the following command from the parent directory used in [installation](../getting-started/installation.mdx). Replace the example path with the scratch directory.
+[Install Espyal](../getting-started/installation.mdx) and run the following command. Replace the example path with the scratch directory.
 
 ```bash
-node espyal/build/cli.js scan /path/to/scratch --queries ./espyal-queries --rules secrets/secret-in-log
+espyal scan /path/to/scratch --rules secrets/secret-in-log
 ```
 
-With engine 0.2.0 and pack 0.4.0, the tagged query-pack example produces this finding:
+With engine 0.3.0 and pack 0.4.1, the example produces this finding:
 
 ```text
 HIGH secrets/secret-in-log .github/actions/a/index.js:1:1 [high confidence, confirmed]

@@ -12,7 +12,7 @@ contains "reaches"; use a [graph rule](walkthroughs.md#a-graph-rule) for questio
 The examples come from one small pack, which reports issue text that becomes part of a shell script.
 
 ```ts title="rules/injection/issue-text-in-script.esq"
-import type { EsqFlowRule } from "espyal/query";
+import type { EsqFlowRule } from "@espyal/espyal/query";
 import { booleans, issueText, noIssueEvent, scriptText, stepCondition } from "../../lib/workflow.esq";
 
 export default {
@@ -51,7 +51,7 @@ Put selectors that more than one rule needs in `lib/`. A library has named expor
 relative path that ends in `.esq`.
 
 ```ts title="lib/workflow.esq"
-import type { EsqBarrier, EsqSelector } from "espyal/query";
+import type { EsqBarrier, EsqSelector } from "@espyal/espyal/query";
 
 /** Issue and comment text: anyone who can open an issue controls it. */
 export const issueText: EsqSelector = {
@@ -133,7 +133,7 @@ finding is reported as suppressed, with the barrier's `reason`:
 
 ```text
 $ espyal scan tests/injection/issue-text-in-script/neg-boolean --queries . --rules default
-espyal 0.2.0, query pack example-queries@0.1.0, 1 rule(s): 1 finding(s) (1 suppressed), 0 unknown flow(s), 0 bound(s) hit, 0 rule error(s)
+espyal 0.3.0, query pack example-queries@0.1.0, 1 rule(s): 1 finding(s) (1 suppressed), 0 unknown flow(s), 0 bound(s) hit, 0 rule error(s)
 
 HIGH injection/issue-text-in-script .github/workflows/triage.yml:6:24 [high confidence, confirmed] suppressed: the value is true or false, not the issue's text (GitHub Docs, Evaluate expressions)
 ```

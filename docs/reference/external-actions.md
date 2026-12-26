@@ -36,7 +36,7 @@ exactly. A `# v4.4.0` comment after a commit SHA is not used.
 Resolve a reference from code with `resolveAction()`:
 
 ```js
-import { resolveAction } from "espyal";
+import { resolveAction } from "@espyal/espyal";
 
 resolveAction("actions/checkout@v5");
 // { resolution: "opaque", known: "actions/checkout",

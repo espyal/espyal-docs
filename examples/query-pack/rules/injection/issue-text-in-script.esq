@@ -1,4 +1,4 @@
-import type { EsqFlowRule } from "espyal/query";
+import type { EsqFlowRule } from "@espyal/espyal/query";
 import { booleans, issueText, noIssueEvent, scriptText, stepCondition } from "../../lib/workflow.esq";
 
 export default {

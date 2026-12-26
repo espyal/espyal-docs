@@ -1,22 +1,33 @@
 ---
 title: Install Espyal
-description: Build the Espyal 0.2.0 CLI from source and load the compatible 0.4.0 security query pack.
+description: Install the Espyal CLI from npm. It downloads its security rules on first use.
 ---
 
-import SourceInstall from "@site/src/components/SourceInstall";
 import CloudCard from "@site/src/components/CloudLink";
 
 [Run Espyal locally](#run-espyal-locally) · [Get started with Espyal Cloud](#use-espyal-cloud)
 
 ## Run Espyal locally
 
-Use Node.js **22.18 or newer**, npm, and Git for source checkouts. Use a platform supported by the engine's embedded LadybugDB dependency. The source build needs access to its locked npm dependencies or a populated npm cache. Espyal uses a local embedded database and does not need a database server.
+Use Node.js **22.18 or newer** and a platform supported by the engine's embedded LadybugDB dependency. Espyal uses a local embedded database and does not need a database server.
 
-This guide uses **engine 0.2.0** and **query pack 0.4.0**. Keep the two checkouts outside the repository you intend to scan. The query pack is loaded directly from its checkout and needs no dependency installation for scanning.
+```bash
+npm install -g @espyal/espyal
+espyal --version
+espyal rules list
+```
 
-<SourceInstall />
+The package is `@espyal/espyal` and the command is `espyal`. The rules are a separate [query pack](../queries/packages.md): `rules list` downloads it to `~/.espyal/espyal-queries`, and later commands update it when a newer version is released. To run without installing, use `npx @espyal/espyal`.
 
-The CLI prints the engine version and lists the pack's rules. Continue to the [first scan](quickstart.mdx) from the same directory. For newer releases, see [configuration and upgrades](../guides/configuration.mdx).
+Continue to the [first scan](quickstart.mdx). To pin versions, see [configuration and upgrades](../guides/configuration.mdx#upgrade).
+
+## Build from source
+
+```bash
+git clone https://github.com/espyal/espyal.git
+cd espyal && npm ci
+node build/cli.js --version
+```
 
 ## Use Espyal Cloud
 

@@ -1,9 +1,23 @@
 ---
 title: Release notes
-description: What changed in Espyal 0.2.0 and espyal-queries 0.4.0, how to upgrade, and known limitations.
+description: What changed in each Espyal and espyal-queries release, how to upgrade, and known limitations.
 ---
 
-# Espyal 0.2.0 and espyal-queries 0.4.0
+# Release notes
+
+## Espyal 0.3.0 and espyal-queries 0.4.1
+
+- **On npm.** Install the engine with `npm install -g @espyal/espyal`. The command is still `espyal`, and results still name
+  the tool `espyal`. Library code imports from `@espyal/espyal`.
+- **Rules are downloaded.** Without `--queries` or `ESPYAL_QUERIES`, Espyal downloads the query pack from GitHub to
+  `~/.espyal/espyal-queries` and [keeps it up to date](../queries/packages.md#the-downloaded-pack). If you pass a pack
+  yourself, nothing changes and nothing is downloaded.
+- **Removed:** an `espyal-queries` package installed next to the engine is no longer found. Pass its directory with
+  `--queries`.
+
+Rules, findings, the query API (1) and the graph schema (7) are the same as in 0.2.0 and 0.4.0.
+
+## Espyal 0.2.0 and espyal-queries 0.4.0
 
 | Component | Previous | This release |
 | --- | --- | --- |
@@ -15,14 +29,14 @@ description: What changed in Espyal 0.2.0 and espyal-queries 0.4.0, how to upgra
 
 Upgrade both components together. Pack 0.4.0 loads on engine 0.1.0 without an error, but silently misses detections.
 
-## Highlights
+### Highlights
 
 - Four new rules, and new sources and sinks for JavaScript actions, GitHub API responses and runner files.
 - Fewer false positives: checks on the repository, author or label, and common sanitizers, are recognised.
 - Faster analysis, but slower rule loading: total scan time grew ([Performance](#performance)).
 - `GraphDb.query` now runs exactly one statement ([Breaking changes](#breaking-changes-for-library-users)).
 
-## Upgrade
+### Upgrade
 
 1. Update the engine and the pack together, following [Installation](../getting-started/installation.mdx). Keep both
    outside the repository you scan.
@@ -31,7 +45,7 @@ Upgrade both components together. Pack 0.4.0 loads on engine 0.1.0 without an er
 3. Expect findings to change. Rule ids are stable, so re-baseline your SARIF results.
 4. If you use the library, read the breaking changes below.
 
-### Breaking changes for library users
+#### Breaking changes for library users
 
 - **`GraphDb.query(cypher, params?)` runs one statement.** It used to accept several separated by `;` and return the last
   one's rows. Split them into separate calls.
@@ -43,7 +57,7 @@ Upgrade both components together. Pack 0.4.0 loads on engine 0.1.0 without an er
 
 No CLI command or option was removed, and exit codes are unchanged.
 
-## Engine changes
+### Engine changes
 
 **Bash**
 
@@ -80,7 +94,7 @@ No CLI command or option was removed, and exit codes are unchanged.
 - `scan --db` refuses an existing file before it does any work.
 - The text output prints a guard's label once.
 
-## Query pack changes
+### Query pack changes
 
 **New rules** (44 → 48)
 
@@ -110,7 +124,7 @@ No CLI command or option was removed, and exit codes are unchanged.
 
 - `undeclared-permissions` now reports workflows that run only on pull requests as possible.
 
-## Performance
+### Performance
 
 Medians per repository on a shared host. Differences under about 10% are noise.
 
@@ -124,7 +138,7 @@ Medians per repository on a shared host. Differences under about 10% are noise.
 Reusing compiled statements cut analysis time by 60%, but the larger rule set costs more than it saved, mostly in loading.
 Graph generation is unchanged, at about 2.6 s and 190 MiB.
 
-## Detection results
+### Detection results
 
 On a corpus of 36 vulnerable and fixed pairs that was unseen until the release was frozen:
 
@@ -137,7 +151,7 @@ On a corpus of 36 vulnerable and fixed pairs that was unseen until the release w
 The improvement is suggestive, not statistically established (exact McNemar p = 0.125). Two of the new detections also flag
 the fixed version. [Full results, comparison and limitations](../evaluation/summary.mdx).
 
-## Known limitations
+### Known limitations
 
 See [Limitations](../limitations.md) for coverage. Specific to this release:
 

@@ -14,15 +14,15 @@ The engine and the pack are versioned independently. What ties them together is 
 | Query API | `QUERY_API`; changes only for breaking changes | `1` |
 | Graph schemas the query API describes | `GRAPH_SCHEMAS` | `[7]` |
 | Graph schema the engine writes and reads | `SCHEMA_VERSION`; recorded in every database as `Meta.schemaVersion` ([Database versions](../reference/cli.md#database-versions)) | `7` |
-| Engine | `espyal/package.json` `version`; `tool.version` in results | `0.2.0` |
-| Pack | `espyal-queries/package.json` `version`; `pack.version` in results, SARIF `tool.extensions[0].version` | `0.4.0` |
+| Engine | `espyal/package.json` `version`; `tool.version` in results | `0.3.0` |
+| Pack | `espyal-queries/version.txt` and `package.json` `version`; `pack.version` in results, SARIF `tool.extensions[0].version` | `0.4.1` |
 
 ## The pack manifest
 
 ```json
 {
     "name": "espyal-queries",
-    "version": "0.4.0",
+    "version": "0.4.1",
     "espyal": { "queryApi": 1, "graphSchema": [7] }
 }
 ```
@@ -52,13 +52,13 @@ Other manifest errors (all exit 2):
 
 | Problem | Message |
 | --- | --- |
-| no `package.json` | `<root> has no package.json: not a query pack. no query pack: pass --queries <dir>, …` |
+| no `package.json` | `<root> has no package.json: not a query pack. Pass a query pack with --queries <dir> or ESPYAL_QUERIES` |
 | invalid JSON | `<root>/package.json: <JSON parse error>` |
 | no `espyal` key | the incompatibility message above, with `queryApi null and graphSchema null` |
 | no `name` / `version` | not an error; shown as `(unnamed)` / `(no version)` |
 
 **What the check does not cover.** Only the query API and the graph schema are checked. A pack can rely on graph facts an
-engine release adds without a schema change: espyal-queries 0.4.0 needs espyal 0.2.0 (unresolved script paths that READ
+engine release adds without a schema change: espyal-queries 0.4.0 and later need espyal 0.2.0 (unresolved script paths that READ
 their file, variable-held paths, encoder transforms, among others), yet espyal 0.1.0 loads it without an error and
 silently misses those detections. No engine version range is enforced; the pack's `CHANGELOG.md` and README name the
 engine it needs, and both versions appear in every result (`tool.version`, `pack.version`).

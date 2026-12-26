@@ -8,7 +8,7 @@ Run these examples from a Node.js project that resolves the pinned `espyal` pack
 ## Read and query a checkout
 
 ```ts
-import { exportGraph, openRepository, type QueryTarget } from "espyal";
+import { exportGraph, openRepository, type QueryTarget } from "@espyal/espyal";
 
 const target: QueryTarget = await openRepository(process.argv[2] ?? ".");
 try {
@@ -28,7 +28,7 @@ try {
 ## Build a graph from supplied source text
 
 ```ts
-import { buildGraph, FlowGraph, type Source } from "espyal";
+import { buildGraph, FlowGraph, type Source } from "@espyal/espyal";
 
 const sources: Source[] = [
     { path: ".github/workflows/check.yml", text: "on: push\njobs:\n  check:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo ready\n" },
@@ -38,7 +38,7 @@ const flow = FlowGraph.fromGraph(graph);
 console.log(summary.files, graph.nodes.size, flow.nodes.size);
 ```
 
-| Operation | Contract in Espyal 0.2.0 |
+| Operation | Contract in Espyal 0.3.0 |
 | --- | --- |
 | `generate(root)` | Synchronously discovers and parses a checkout. Returns `graph`, `summary`, and `sources` for storage or inspection. |
 | `buildGraph(sources, name, paths?, packages?)` | Uses repository-relative POSIX paths and supplied text. Optionally pass the full file inventory and a read-only map of package manifest paths to contents for JavaScript resolution. |

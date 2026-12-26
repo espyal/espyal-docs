@@ -8,12 +8,12 @@ export function GithubLink({ className }: { className?: string }) {
 }
 
 export function RuleSource({ id }: { id: string }) {
-    return <p><a href={`${packRepo}/blob/v0.4.0/rules/${id}.esq`}>View query source for {id}</a></p>;
+    return <p><a href={`${packRepo}/blob/main/rules/${id}.esq`}>View query source for {id}</a></p>;
 }
 
 export default function ReleaseLinks() {
     return <ul>
-        <li><a href={engineRepo}>Engine on GitHub</a> · <a href={`${engineRepo}/tree/v0.2.0`}>v0.2.0 source</a> · <a href={`${engineRepo}/blob/v0.2.0/LICENSE`}>MIT license</a></li>
-        <li><a href={packRepo}>Query pack on GitHub</a> · <a href={`${packRepo}/tree/v0.4.0`}>v0.4.0 source</a> · <a href={`${packRepo}/blob/v0.4.0/LICENSE`}>MIT license</a> · <a href={`${packRepo}/blob/v0.4.0/CHANGELOG.md`}>Changelog</a></li>
+        <li><a href="https://www.npmjs.com/package/@espyal/espyal">@espyal/espyal on npm</a> · <a href={engineRepo}>Engine on GitHub</a> · <a href={`${engineRepo}/tree/v0.3.0`}>v0.3.0 source</a> · <a href={`${engineRepo}/blob/v0.3.0/LICENSE`}>MIT license</a></li>
+        <li><a href={packRepo}>Query pack on GitHub</a> · <a href={`${packRepo}/tree/main`}>main branch</a> · <a href={`${packRepo}/blob/main/LICENSE`}>MIT license</a> · <a href={`${packRepo}/blob/main/CHANGELOG.md`}>Changelog</a></li>
     </ul>;
 }

@@ -98,7 +98,7 @@ The engine attaches no meaning to set names. The pack's rules name `default` and
 
 ```text
 $ espyal rules list --queries espyal-queries
-espyal-queries@0.4.0 (/…/espyal-queries): query API 1, graph schema [7]
+espyal-queries@0.4.1 (/…/espyal-queries): query API 1, graph schema [7]
 rule sets: default, metadata, strict
 48 rule(s):
   artifacts/untrusted-artifact-download  graph low [strict]  Privileged workflow downloads artifacts of another, possibly untrusted run

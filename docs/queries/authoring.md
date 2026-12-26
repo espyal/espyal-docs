@@ -26,7 +26,7 @@ context-sensitive traversal.
   files ([Installation and development](packages.md#type-checking-and-lint)).
 
 ```ts
-import type { EsqFlowRule } from "espyal/query";
+import type { EsqFlowRule } from "@espyal/espyal/query";
 import { issueText, noIssueEvent, scriptText } from "../../lib/workflow.esq";
 
 export default {
@@ -47,13 +47,13 @@ inside the pack root. Everything else is refused when the module loads:
 
 | Import | Result |
 | --- | --- |
-| `import type { EsqRule } from "espyal/query"` | erased by type stripping; never resolved |
+| `import type { EsqRule } from "@espyal/espyal/query"` | erased by type stripping; never resolved |
 | `import { node } from "../lib/cypher.esq"` | allowed |
-| `import { END_KINDS } from "espyal/query"` (a value import) | refused: `esq: can't import "espyal/query": a .esq file may only import other .esq files in <root> (use "import type" for espyal/query types)` |
+| `import { END_KINDS } from "@espyal/espyal/query"` (a value import) | refused: `esq: can't import "@espyal/espyal/query": a .esq file may only import other .esq files in <root> (use "import type" for espyal/query types)` |
 | `node:fs`, `node:child_process`, any package, `.ts`, `.js`, `.json` | refused, same message |
 | a relative `.esq` outside the pack, or a symlink in the pack that leads outside | refused, same message |
 
-The runtime constants of `espyal/query` (`END_KINDS`, `SEVERITIES`, …) are therefore for host code (tests, tools), not
+The runtime constants of `@espyal/espyal/query` (`END_KINDS`, `SEVERITIES`, …) are therefore for host code (tests, tools), not
 for `.esq` files. Write the values; `satisfies` checks them against the types.
 
 ### Exports are data
@@ -193,7 +193,7 @@ An interceptor whose row lacks `kind` or `text` fails the rule ("an interceptor 
 
 ## Typed vocabulary
 
-`espyal/query` is the entry point for authors. Its types are erased from `.esq` files; its constants exist at run time
+`@espyal/espyal/query` is the entry point for authors. Its types are erased from `.esq` files; its constants exist at run time
 for host code only.
 
 | Export | Kind | Content |
@@ -248,7 +248,7 @@ Queries run on LadybugDB 0.21.2 over Espyal's storage layout ([Graph schema](../
 
 Definitions that two rules share belong in `lib/`. A library module has no default export.
 
-The modules of `espyal-queries` 0.4.0 are useful as patterns. A pack cannot import files from another pack, so copy what
+The modules of `espyal-queries` 0.4.1 are useful as patterns. A pack cannot import files from another pack, so copy what
 you need; the pack is MIT-licensed. These modules are not a stable API and can change between pack versions.
 
 | Module | Role | Main exports |

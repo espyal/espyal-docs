@@ -1,6 +1,6 @@
 # Known limitations
 
-What Espyal 0.2.0 and espyal-queries 0.4.0 do not analyse, and what they approximate. A scan without findings means no
+What Espyal 0.3.0 and espyal-queries 0.4.1 do not analyse, and what they approximate. A scan without findings means no
 rule matched, not that a workflow is safe. Two rules hold throughout:
 
 - **Unknown is explicit.** Where analysis stops, a trace ends with a named reason ([flow boundaries](semantics/flow-boundaries.md)).

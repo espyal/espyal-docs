@@ -7,12 +7,12 @@ import CloudCard from "@site/src/components/CloudLink";
 
 ## Select a rule set or rule
 
-The pack resolves from `--queries`, then `ESPYAL_QUERIES`, then an `espyal-queries` package installed alongside the engine. A scan rejects packs stored inside the repository being analyzed. Treat query packs as code dependencies and use a reviewed source.
+The pack resolves from `--queries`, then `ESPYAL_QUERIES`, then the pack Espyal downloads to `~/.espyal/espyal-queries`. A scan rejects packs stored inside the repository being analyzed. Treat query packs as code dependencies and use a reviewed source.
 
 ```bash
-node espyal/build/cli.js rules list --queries ./espyal-queries
-node espyal/build/cli.js rules explain secrets/secret-in-log --queries ./espyal-queries
-node espyal/build/cli.js scan /path/to/repository --queries ./espyal-queries --rules default,permissions/write-all
+espyal rules list
+espyal rules explain secrets/secret-in-log
+espyal scan /path/to/repository --rules default,permissions/write-all
 ```
 
 Use comma-separated rule IDs and rule sets. Rules needed by selected rules can run as dependencies, while the result includes only selected rules' findings. Browse the [rule catalog](../security-rules/index.mdx) for membership and individual metadata.
@@ -27,4 +27,6 @@ Place a supported pack with its own `package.json` outside the scanned checkout.
 
 ## Upgrade
 
-Pin the engine and query pack independently. Before changing either, check the pack's supported query API and graph schema against the engine. Reinstall engine dependencies from the new checkout's lockfile, list rules with the new pair, and rerun a known checkout before changing CI. Regenerate stored graphs if the schema version changes. See [version compatibility](../queries/compatibility.md).
+The query pack [updates itself](../queries/packages.md#the-downloaded-pack). Update the engine with `npm install -g @espyal/espyal@latest`.
+
+To pin both, install an exact engine version (`npm install -g @espyal/espyal@0.3.0`) and pass a pack checkout at a fixed commit with `--queries`. Before changing either, check the pack's supported query API and graph schema against the engine, list the rules with the new pair, and rerun a known checkout. Regenerate stored graphs if the schema version changes. See [version compatibility](../queries/compatibility.md).

@@ -10,15 +10,15 @@ cover.
 
 ## Trust model
 
-- **Only packs the operator chose.** A pack comes from `--queries <dir>`, `ESPYAL_QUERIES`, or an `espyal-queries`
-  package installed next to espyal, resolved from espyal's own location ([Pack resolution](packages.md#pack-resolution)).
-  Running a pack means trusting it as you trust an installed dependency.
+- **The default pack comes from one place.** Without `--queries <dir>` or `ESPYAL_QUERIES`, the CLI downloads the `main`
+  branch of `espyal/espyal-queries` over HTTPS and updates it on its own ([Pack resolution](packages.md#pack-resolution)).
+  Whoever can push to that branch decides which rules you run. There is no signature check beyond TLS to GitHub.
+- **Or from where you say.** With `--queries` or `ESPYAL_QUERIES` nothing is downloaded. Use a checkout at a reviewed
+  commit if rules must not change without you. Running a pack means trusting it as you trust an installed dependency.
 - **Never from analysed content.** A pack is never looked for in the current directory or in the scanned repository,
   and `scan` refuses a pack whose real path is the scanned repository or inside it, also when a symlink points there
   (`resolvePack`). A repository under analysis is data: nothing in it is executed, installed
   or fetched.
-- **No download.** Espyal has no code that fetches a pack; the "no query pack" message ends with "(nothing is
-  downloaded)".
 - **Data out, not code.** Rules leave the sandbox as JSON data; the engine never calls anything a module defined.
 
 ## The sandbox
@@ -119,7 +119,8 @@ The engine's tests load deliberately hostile packs and assert the outcome. Only 
 | `after` cycle, unknown `after` id | `hostile/rules/chain.esq` | `'after' cycle hostile/a -> hostile/b -> hostile/a`, `'after' names unknown rule` |
 | the whole hostile pack on the CLI | `espyal rules list --queries …/hostile` | exit 2, every problem listed |
 | pack inside the scanned repository | `resolvePack` unit test (directly and through a symlink); `espyal scan test/fixtures --queries test/fixtures/query-packs/basic` | refused; exit 2 |
-| no pack configured | `ESPYAL_QUERIES` unset, no installed pack | exit 2, never the current directory |
+| no pack and no network | `updateSnapshot` unit test, `fetch` failing | exit 2, never the current directory |
+| a failed, invalid or incompatible update | `updateSnapshot` unit test | the local snapshot stays |
 | a manifest for another API | `incompatible/package.json`: `queryApi 2`, `graphSchema [8]` | refused before evaluation; exit 2 |
 
 Not covered by a test: the heap cap, file-system writes, worker threads, native addons, and the network on Node 25 or

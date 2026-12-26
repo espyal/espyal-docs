@@ -6,7 +6,7 @@ description: Feed Espyal results to a CI report consumer or your own application
 Run the scanner against the checkout you want to report on. Preserve repository-relative paths and associate the result with the scanned commit in your reporting system.
 
 ```bash
-node espyal/build/cli.js scan /path/to/checkout --queries ./espyal-queries --rules default --format sarif -o findings.sarif
+espyal scan /path/to/checkout --rules default --format sarif -o findings.sarif
 ```
 
 Send `findings.sarif` to your SARIF 2.1.0 consumer using its upload mechanism and required credentials. Verify the consumer can resolve the reported locations against the scanned commit. Keep credentials in the reporting environment.

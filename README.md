@@ -36,10 +36,6 @@ The query pages quote files from `examples/query-pack`. Check that they match an
 node scripts/check-examples.mjs ../espyal
 ```
 
-## Enable public source links
-
-`ESPYAL_OSS_PUBLIC=1 npm run build` includes the public GitHub CTAs and source installation commands. Enable the flag after both tagged checkouts, licenses, and the query pack changelog are publicly readable. The matching Espyal Cloud web build uses `VITE_ESPYAL_OSS_PUBLIC=1`.
-
 ## Cloud links
 
 The placement definitions live in `src/cloud-placements.json`. `node scripts/generate-cloud-campaigns.mjs` prints the matching registry for the Espyal Cloud server. Update both together.
@@ -47,3 +43,11 @@ The placement definitions live in `src/cloud-placements.json`. `node scripts/gen
 ## Moved pages
 
 Add a line to `static/_redirects` when you move or remove a page.
+
+## Deploy
+
+`npm run deploy` builds the site and publishes it to espyal.com. Pushes do not deploy.
+
+## License
+
+MIT. See [LICENSE](LICENSE). Report vulnerabilities by email to security@espyal.com ([SECURITY.md](SECURITY.md)).

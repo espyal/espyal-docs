@@ -16,7 +16,6 @@ const terminal = {
 const config: Config = {
     title: "Espyal",
     tagline: "Graph-based static analysis for CI/CD configuration",
-    customFields: { ossPublic: process.env.ESPYAL_OSS_PUBLIC === "1" },
     favicon: "img/favicon.png",
 
     url: "https://espyal.com",
@@ -55,7 +54,7 @@ const config: Config = {
                 { type: "docSidebar", sidebarId: "docs", position: "left", label: "Docs" },
                 { to: "/security-rules", label: "Security rules", position: "left" },
                 { to: "/oss-vs-cloud", label: "OSS vs. Cloud", position: "left" },
-                ...(process.env.ESPYAL_OSS_PUBLIC === "1" ? [{ href: "https://github.com/espyal/espyal", label: "GitHub", position: "right" as const }] : []),
+                { href: "https://github.com/espyal/espyal", label: "GitHub", position: "right" },
                 { to: "/search", label: "Search", position: "right" },
                 { href: cloudHref("navbar"), label: "Espyal Cloud", position: "right", className: "navbar-cloud" },
             ],

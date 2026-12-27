@@ -14,15 +14,15 @@ The engine and the pack are versioned independently. What ties them together is 
 | Query API | `QUERY_API`; changes only for breaking changes | `1` |
 | Graph schemas the query API describes | `GRAPH_SCHEMAS` | `[7]` |
 | Graph schema the engine writes and reads | `SCHEMA_VERSION`; recorded in every database as `Meta.schemaVersion` ([Database versions](../reference/cli.md#database-versions)) | `7` |
-| Engine | `espyal/package.json` `version`; `tool.version` in results | `0.3.0` |
-| Pack | `espyal-queries/version.txt` and `package.json` `version`; `pack.version` in results, SARIF `tool.extensions[0].version` | `0.4.1` |
+| Engine | `espyal/package.json` `version`; `tool.version` in results | `0.4.0` |
+| Pack | `espyal-queries/version.txt` and `package.json` `version`; `pack.version` in results, SARIF `tool.extensions[0].version` | `0.4.2` |
 
 ## The pack manifest
 
 ```json
 {
     "name": "espyal-queries",
-    "version": "0.4.1",
+    "version": "0.4.2",
     "espyal": { "queryApi": 1, "graphSchema": [7] }
 }
 ```

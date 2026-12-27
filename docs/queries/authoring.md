@@ -248,7 +248,7 @@ Queries run on LadybugDB 0.21.2 over Espyal's storage layout ([Graph schema](../
 
 Definitions that two rules share belong in `lib/`. A library module has no default export.
 
-The modules of `espyal-queries` 0.4.1 are useful as patterns. A pack cannot import files from another pack, so copy what
+The modules of `espyal-queries` 0.4.2 are useful as patterns. A pack cannot import files from another pack, so copy what
 you need; the pack is MIT-licensed. These modules are not a stable API and can change between pack versions.
 
 | Module | Role | Main exports |

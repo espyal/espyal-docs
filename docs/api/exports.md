@@ -1,9 +1,9 @@
 ---
 title: Package exports and types
-description: Inventory of the package root and query module exports in Espyal 0.3.0.
+description: Inventory of the package root and query module exports in Espyal 0.4.0.
 ---
 
-These are the names declared by the Espyal 0.3.0 entry points. The emitted TypeScript declarations are the signature authority for host code. The grouping below separates developer-facing operations from low-level helpers that are coupled to analyzer implementation.
+These are the names declared by the Espyal 0.4.0 entry points. The emitted TypeScript declarations are the signature authority for host code. The grouping below separates developer-facing operations from low-level helpers that are coupled to analyzer implementation.
 
 ## Package root
 

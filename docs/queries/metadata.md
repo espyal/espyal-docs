@@ -100,16 +100,16 @@ The engine attaches no meaning to set names. The pack's rules name `default` and
 
 ```text
 $ espyal rules list --queries espyal-queries
-espyal-queries@0.4.1 (/…/espyal-queries): query API 1, graph schema [7]
+espyal-queries@0.4.2 (/…/espyal-queries): query API 1, graph schema [7]
 rule sets: default, metadata, strict
 48 rule(s):
   artifacts/untrusted-artifact-download  graph low [strict]  Privileged workflow downloads artifacts of another, possibly untrusted run
-  artifacts/untrusted-artifact-to-code  flow high [default, strict]  Artifact from an untrusted run used as code in a privileged workflow
-  authorization/mutable-ref-after-approval  flow high [default, strict]  Approved run checks out a mutable PR ref
+  artifacts/untrusted-artifact-to-code  flow high [default, strict] red  Artifact from an untrusted run used as code in a privileged workflow
+  authorization/mutable-ref-after-approval  flow high [default, strict] red  Approved run checks out a mutable PR ref
   …
-  injection/expression-in-run  flow high [default, strict]  Untrusted input expanded into run: script text
+  injection/expression-in-run  flow high [default, strict] red  Untrusted input expanded into run: script text
   …
-  untrusted-checkout/workflow-run  flow critical [default, strict]  Triggering run's code checked out and executed in a workflow_run workflow
+  untrusted-checkout/workflow-run  flow critical [default, strict] red  Triggering run's code checked out and executed in a workflow_run workflow
 ```
 
 ## Taxonomy codes

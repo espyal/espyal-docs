@@ -38,7 +38,7 @@ const flow = FlowGraph.fromGraph(graph);
 console.log(summary.files, graph.nodes.size, flow.nodes.size);
 ```
 
-| Operation | Contract in Espyal 0.3.0 |
+| Operation | Contract in Espyal 0.4.0 |
 | --- | --- |
 | `generate(root)` | Synchronously discovers and parses a checkout. Returns `graph`, `summary`, and `sources` for storage or inspection. |
 | `buildGraph(sources, name, paths?, packages?)` | Uses repository-relative POSIX paths and supplied text. Optionally pass the full file inventory and a read-only map of package manifest paths to contents for JavaScript resolution. |

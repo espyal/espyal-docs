@@ -5,6 +5,15 @@ description: What changed in each Espyal and espyal-queries release, how to upgr
 
 # Release notes
 
+## Espyal 0.4.0 and espyal-queries 0.4.2
+
+- **Rules can declare `red: true`**, eligible for Espyal Red: a violation can lead to a compromise that reaches others.
+  20 rules of the default pack declare it. The field is in JSON results, in SARIF rule properties and in
+  `espyal rules list`; see [rule metadata](../queries/metadata.md).
+
+Rules find the same as before. The query API (1) and the graph schema (7) are unchanged, and pack 0.4.2 works with
+Espyal 0.3.0, which leaves the new field out of its results.
+
 ## Espyal 0.3.0 and espyal-queries 0.4.1
 
 - **On npm.** Install the engine with `npm install -g @espyal/espyal`. The command is still `espyal`, and results still name

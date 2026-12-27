@@ -170,7 +170,7 @@ the findings. Findings are never stored. A pack located inside `<repository>` is
 
 ```text
 $ espyal scan pos-issue-title --queries espyal-queries --rules injection/expression-in-run
-espyal 0.3.0, query pack espyal-queries@0.4.1, 1 rule(s): 1 finding(s), 0 unknown flow(s), 0 bound(s) hit, 0 rule error(s)
+espyal 0.4.0, query pack espyal-queries@0.4.2, 1 rule(s): 1 finding(s), 0 unknown flow(s), 0 bound(s) hit, 0 rule error(s)
 
 HIGH injection/expression-in-run .github/workflows/triage.yml:14:17 [high confidence, confirmed]
   An attacker-controlled value is substituted into the script of this run: step before the shell parses it
@@ -192,16 +192,16 @@ sets, name), in id order. `--json`: `{pack: {name, version, queryApi, graphSchem
 
 ```text
 $ espyal rules list --queries espyal-queries
-espyal-queries@0.4.1 (/…/espyal-queries): query API 1, graph schema [7]
+espyal-queries@0.4.2 (/…/espyal-queries): query API 1, graph schema [7]
 rule sets: default, metadata, strict
 48 rule(s):
   artifacts/untrusted-artifact-download  graph low [strict]  Privileged workflow downloads artifacts of another, possibly untrusted run
-  artifacts/untrusted-artifact-to-code  flow high [default, strict]  Artifact from an untrusted run used as code in a privileged workflow
-  authorization/mutable-ref-after-approval  flow high [default, strict]  Approved run checks out a mutable PR ref
+  artifacts/untrusted-artifact-to-code  flow high [default, strict] red  Artifact from an untrusted run used as code in a privileged workflow
+  authorization/mutable-ref-after-approval  flow high [default, strict] red  Approved run checks out a mutable PR ref
   …
-  injection/expression-in-run  flow high [default, strict]  Untrusted input expanded into run: script text
+  injection/expression-in-run  flow high [default, strict] red  Untrusted input expanded into run: script text
   …
-  untrusted-checkout/workflow-run  flow critical [default, strict]  Triggering run's code checked out and executed in a workflow_run workflow
+  untrusted-checkout/workflow-run  flow critical [default, strict] red  Triggering run's code checked out and executed in a workflow_run workflow
 ```
 
 ### `espyal rules explain <id> [--queries <dir>]`
@@ -257,7 +257,7 @@ $ espyal graph findings s.db --queries espyal-queries --timings > /dev/null
 
 ```text
 $ espyal scan test/fixtures/query-repos/flow --queries test/fixtures/query-packs/failing
-espyal 0.3.0, query pack failing-pack@0.0.1, 1 rule(s): 0 finding(s), 0 unknown flow(s), 0 bound(s) hit, 1 rule error(s)
+espyal 0.4.0, query pack failing-pack@0.0.1, 1 rule(s): 0 finding(s), 0 unknown flow(s), 0 bound(s) hit, 1 rule error(s)
 error failing/no-node: no node not-a-node
 [!] rule failing/no-node failed: no node not-a-node
 ```
@@ -268,7 +268,7 @@ Every command is also available from Node.js: [Node.js API](../api/index.md).
 
 ## Database versions
 
-Every database records `Meta.schemaVersion` (7 in Espyal 0.3.0). `inspect`, `stats`, `flow`, `resources`, `export` and `graph findings` refuse a
+Every database records `Meta.schemaVersion` (7 in Espyal 0.4.0). `inspect`, `stats`, `flow`, `resources`, `export` and `graph findings` refuse a
 database of another version before running any query:
 
 ```text

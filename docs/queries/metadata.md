@@ -27,6 +27,7 @@ A pack with any metadata error is refused (exit 2).
 | `taxonomy` | string[] | no | non-empty strings | categories of the evaluation taxonomy ([Taxonomy](#taxonomy-codes)) |
 | `tags` | string[] | no | non-empty strings | free-form tags (SARIF `properties.tags`) |
 | `ruleset` | string[] | no | non-empty strings | named rule sets the rule belongs to ([Rule sets](#rule-sets)) |
+| `red` | boolean | no | true or false | eligible for Espyal Red: a violation can lead to a compromise that reaches others. Independent of `severity` and `ruleset`; missing means false |
 | `after` | string[] | no | non-empty; known ids; acyclic | rules that run first ([chaining](architecture.md#chaining-with-after)) |
 
 `interceptors`, `exclusions`, `bounds` and the selector fields are queries, not metadata: they are left out of results
@@ -48,6 +49,7 @@ know are not rejected and are not carried into results.
 | `cwe` | `rules[].cwe` | `properties.cwe`, and `properties.tags` as `external/cwe/cwe-78` | `rules explain` |
 | `tags` | `rules[].tags` | `properties.tags` | `rules explain` |
 | `taxonomy`, `ruleset`, `limitations` | `rules[]` | `properties` | `rules list` (`ruleset`), `rules explain` |
+| `red` | `rules[]` | `properties.red`, when true | `rules list`, `rules explain` |
 | `context`, `requires`, `after` | `rules[]` | – | `rules explain` |
 
 `rules[]` lists the reported rules in id order, keys in a fixed order (`ruleMeta`).

@@ -133,7 +133,7 @@ finding is reported as suppressed, with the barrier's `reason`:
 
 ```text
 $ espyal scan tests/injection/issue-text-in-script/neg-boolean --queries . --rules default
-espyal 0.5.0, query pack example-queries@0.1.0, 1 rule(s): 1 finding(s) (1 suppressed), 0 unknown flow(s), 0 bound(s) hit, 0 rule error(s)
+espyal 0.6.0, query pack example-queries@0.1.0, 1 rule(s): 1 finding(s) (1 suppressed), 0 unknown flow(s), 0 bound(s) hit, 0 rule error(s)
 
 HIGH injection/issue-text-in-script .github/workflows/triage.yml:6:24 [high confidence, confirmed] suppressed: the value is true or false, not the issue's text (GitHub Docs, Evaluate expressions)
 ```

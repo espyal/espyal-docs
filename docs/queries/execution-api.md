@@ -175,6 +175,7 @@ All types are exported from `@espyal/espyal/query`.
 | `annotations` | `EsqAnnotation[]` | interceptor rows, sorted by file, line, column, kind and text |
 | `explanation` | string | the rule's invariant |
 | `remediation` | string | the rule's remediation |
+| `blockedBy` | `{event, location, source: "api" \| "observed", detail, checkedAt}[]`, optional | set when known [settings](../guides/repository-settings.md) of the repository keep every workflow of the finding from starting. `runRules` returns these findings marked; `hideBlocked(result)` removes them and sets `hiddenFindings`, as the CLI does without `--show-blocked` |
 | `suppression` | `{by: "barrier" \| "interceptor"; reason}`, optional | set when a barrier or an interceptor row fully restricts the value; the finding is still reported |
 | `dedupKey` | string | `ruleId\|file:startLine:startCol-endLine:endCol\|sourceId` ([Deduplication](architecture.md#deduplication)) |
 

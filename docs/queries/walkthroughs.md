@@ -14,7 +14,7 @@ The first two rules form a complete pack. Its manifest:
     "private": true,
     "type": "module",
     "files": ["lib", "rules"],
-    "espyal": { "queryApi": 1, "graphSchema": [8] }
+    "espyal": { "queryApi": 1, "graphSchema": [9] }
 }
 ```
 
@@ -64,7 +64,7 @@ jobs:
 
 ```text
 $ espyal scan tests/triggers/pull-request-target/pos-label --queries . --rules review
-espyal 0.5.0, query pack example-queries@0.1.0, 1 rule(s): 1 finding(s), 0 unknown flow(s), 0 bound(s) hit, 0 rule error(s)
+espyal 0.6.0, query pack example-queries@0.1.0, 1 rule(s): 1 finding(s), 0 unknown flow(s), 0 bound(s) hit, 0 rule error(s)
 
 INFO triggers/pull-request-target .github/workflows/label.yml:3:3 [high confidence, confirmed]
   This workflow runs on pull_request_target, with the base repository's token and secrets
@@ -90,7 +90,7 @@ explains each part of the rule and its library. The rule on its own cases:
 
 ```text
 $ espyal scan tests/injection/issue-text-in-script/pos-composite --queries . --rules default
-espyal 0.5.0, query pack example-queries@0.1.0, 1 rule(s): 1 finding(s), 0 unknown flow(s), 0 bound(s) hit, 0 rule error(s)
+espyal 0.6.0, query pack example-queries@0.1.0, 1 rule(s): 1 finding(s), 0 unknown flow(s), 0 bound(s) hit, 0 rule error(s)
 
 HIGH injection/issue-text-in-script .github/actions/say/action.yml:9:18 [high confidence, confirmed]
   Issue or comment text becomes part of a shell script
@@ -127,7 +127,7 @@ The same mechanisms show in its results. A guard lowers confidence:
 
 ```text
 $ espyal scan tests/injection/expression-in-run/pos-guarded-actor-check --queries . --rules injection/expression-in-run
-espyal 0.5.0, query pack espyal-queries@0.5.0, 1 rule(s): 1 finding(s), 0 unknown flow(s), 0 bound(s) hit, 0 rule error(s)
+espyal 0.6.0, query pack espyal-queries@0.6.0, 1 rule(s): 1 finding(s), 0 unknown flow(s), 0 bound(s) hit, 0 rule error(s)
 
 HIGH injection/expression-in-run .github/workflows/comment.yml:7:20 [medium confidence, confirmed]
   An attacker-controlled value is substituted into the script of this run: step before the shell parses it

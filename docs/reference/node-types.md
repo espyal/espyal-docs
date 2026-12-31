@@ -42,7 +42,7 @@ Every node has one `DERIVED_FROM` edge to the AST node in the "Derived from" col
 | --- | --- | --- | --- | --- |
 | `Workflow` | `Document` (index 0) of `.github/workflows/*.y[a]ml` | `name:` or the path | – | `path`, `multiDocument` |
 | `Action` | `Document` of an `action.yml` / `action.yaml` | `name:` or the path | – | `path`, `using` (`runs.using`) |
-| `Trigger` | `Pair` (`on:` mapping), or `Scalar` (`on: push`, `on: [a, b]`) | event name | – | – |
+| `Trigger` | `Pair` (`on:` mapping), or `Scalar` (`on: push`, `on: [a, b]`) | event name | – | with [settings](../guides/repository-settings.md) that say something about it: `allowed` (`yes`, `no`, `unknown`), `source` (`api`, `observed`, `unknown`), `detail` |
 | `Job` | `Pair` under `jobs:` | job id | – | `kind` (`steps` or `reusable-workflow`), `name` (`name:`) |
 | `Step` | `YAMLMap` item of `steps:` | `name:`, else `id:` | – | `index`, `id`, `kind` (`action`, `run`, `unknown`) |
 | `Input` | `Pair` under `inputs:` / `secrets:` | input name | – | `kind` (`input`, `secret`), `trigger` (`workflow_call` / `workflow_dispatch`; absent for actions) |
@@ -212,6 +212,8 @@ first referenced, `DECLARES`d by its `Context`. They stand for identities, never
 | `Secret` | secret name, upper-cased | `provider` (`external`; `github` for `GITHUB_TOKEN`) |
 | `Variable` | configuration variable name, upper-cased | `provider: external` |
 | `Global` (`language: javascript`) | a Node.js global (`process`, `console`, `JSON`, `require` in CommonJS, …) that a reference resolves to | `provider: node`; one per repository and name; not `DECLARES`d by a `Context` |
+| `RepositorySettings` | `owner/name`. Only in a graph built with [settings](../guides/repository-settings.md) | `checkedAt`, `visibility`, `defaultTokenPermissions`, `actionsCanApprovePullRequests`, `forkPullRequestApproval`, `shaPinningRequired`; what could not be read is left out. Referred to by the `Repository` (`REFERS_TO`) |
+| `DeploymentEnvironment` | Name in small letters of an environment that a job uses; none for an expression | value: `reviewers`, `custom` (a custom protection rule), `none` or `unknown`; `exists`, `reviewers`, `preventSelfReview`, `adminsCanBypass`, `waitMinutes`, `customRules`, `branches` when known |
 | `CommandModel` | A development tool that Espyal has a [command model](../semantics/command-semantics.md) of | `documentation`; referred to by the `ShellCommand` (`REFERS_TO`) |
 | `ActionModel` | `owner/repo@version` of an applied [action summary](external-actions.md), one per (model, version) and repository | `action`, `version`, `provenance` (`official`, `third-party`), `manifest`, `revisions` (`{sha, tag}`), `tags`, `major`, `sources` (`{id, cite}` of every rule the model cites), `limitations`, `unknown` (unmodelled effects with rules), `source: summary`, `model` (its own id), `rule: [RV1]`; referred to by the external `ExternalReference` (`REFERS_TO`); not `DECLARES`d by a `Context` |
 | `RunnerVariable` | a documented default environment variable (`GITHUB_EVENT_PATH`, `RUNNER_TEMP`, …) | `provider: runner`, `kind` (`file-command`, `path`, `value`); created when a shell read or file write uses it; not `DECLARES`d by a `Context` ([Runner variables](../semantics/yaml-bash-binding.md#runner-variables)) |

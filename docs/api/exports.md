@@ -1,9 +1,9 @@
 ---
 title: Package exports and types
-description: Inventory of the package root and query module exports in Espyal 0.5.0.
+description: Inventory of the package root and query module exports in Espyal 0.6.0.
 ---
 
-These are the names declared by the Espyal 0.5.0 entry points. The emitted TypeScript declarations are the signature authority for host code. The grouping below separates developer-facing operations from low-level helpers that are coupled to analyzer implementation.
+These are the names declared by the Espyal 0.6.0 entry points. The emitted TypeScript declarations are the signature authority for host code. The grouping below separates developer-facing operations from low-level helpers that are coupled to analyzer implementation.
 
 ## Package root
 
@@ -25,6 +25,7 @@ The package exposes these symbols for analyzer construction. Use the graph and q
 | Workflow and shell passes | `githubActions`, `isActionPath`, `isWorkflowPath`, `dataflow`, `FILE_COMMANDS`, `FILTERS`, `INTERPRETERS`, `shellAnalysis` | `FlowKind`, `CommandInfo`, `CommandLimits`, `FreeRead`, `Reaching`, `ShellAnalysis`, `ShellRoot` |
 | External action models | `MODELS`, `resolveAction` | `ActionModel`, `ActionResolution` |
 | Command models | `COMMAND_MODELS`, `isCommandConfig` | `CommandModel`, `Effect` |
+| Settings on GitHub | `fetchSettings`, `parseSettings`, `SETTINGS_VERSION` | `RepositorySettings`, `EnvironmentSettings`, `Fact`, `GithubRequest` |
 
 ## Query module
 

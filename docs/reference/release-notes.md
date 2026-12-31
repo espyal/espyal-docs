@@ -5,6 +5,24 @@ description: What changed in each Espyal and espyal-queries release, how to upgr
 
 # Release notes
 
+## Espyal 0.6.0 and espyal-queries 0.6.0
+
+- **Settings on GitHub.** `espyal scan --github` reads what the files do not say: environments and their reviewers,
+  switched-off workflows, which events may start a workflow, and token defaults. Without the option nothing is asked. See
+  [repository settings](../guides/repository-settings.md).
+- **Findings that a setting blocks are hidden**, and their number is shown. GitHub refuses `pull_request_target` in public
+  repositories by default, so many findings of that event cannot be used now. They are not fixed: `--show-blocked` shows
+  them, and so does the next scan after the setting changes.
+- `espyal github settings <owner/name>` writes the settings as JSON, and `--settings <file>` uses the file offline.
+- With settings, an `environment:` without reviewers is no approval gate, a read-only token default suppresses the rules
+  about undeclared permissions, required pinning suppresses the rules about unpinned actions, and a required approval for
+  all outside contributors lowers the confidence of `runners/self-hosted-on-public-trigger`.
+- Tests of a query pack can have settings: `<case>.settings.json`.
+
+Scans without `--github` or `--settings` find the same as before. The graph schema is **9** (query API still 1). Upgrade
+both components together: Espyal 0.6.0 refuses packs for schema 8, and pack 0.6.0 is refused by older engines.
+Regenerate stored databases.
+
 ## Espyal 0.5.0 and espyal-queries 0.5.0
 
 - **Commands are resolved to what the repository's configuration makes them run**: package scripts, make, just, task and

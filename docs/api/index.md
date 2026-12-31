@@ -3,7 +3,7 @@ title: Use Espyal from Node.js
 description: Choose the versioned query contract or the Node.js library entry point for graph and scan tooling.
 ---
 
-This reference describes **Espyal 0.5.0**, query API **1**, and graph schema **8**. Use the same engine and pack versions when comparing or reproducing results.
+This reference describes **Espyal 0.6.0**, query API **1**, and graph schema **9**. Use the same engine and pack versions when comparing or reproducing results.
 
 | Entry point | Use |
 | --- | --- |

@@ -120,6 +120,16 @@ Examples use `Type(name)` for nodes; `[k=…, i=…]` shows `key` and `idx`.
 | Limitations | Event filters (`branches`, `types`, `paths`) stay in the AST under the trigger's pair; `schedule` cron entries are not separate nodes; event names are not validated |
 | Example | `Workflow(CI) -[HAS_TRIGGER i=1]-> Trigger(pull_request_target)` |
 
+### LIVE_TRIGGER
+
+`Workflow` → each `Trigger` that no known [setting](../guides/repository-settings.md) of the repository blocks. Without settings
+it equals `HAS_TRIGGER`. `idx`: as in `HAS_TRIGGER`.
+
+### USES_ENVIRONMENT
+
+`Job` → the `DeploymentEnvironment` that its `environment:` names. No properties. Whether it needs an approval is the
+value of the environment, `unknown` without settings.
+
 ### HAS_JOB
 
 | Field | |

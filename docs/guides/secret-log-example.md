@@ -40,7 +40,7 @@ console.log(JSON.stringify({ auth: `Bearer ${process.env.TOKEN}` }));
 espyal scan /path/to/scratch --rules secrets/secret-in-log
 ```
 
-With engine 0.5.0 and pack 0.5.0, the example produces this finding:
+With engine 0.6.0 and pack 0.6.0, the example produces this finding:
 
 ```text
 HIGH secrets/secret-in-log .github/actions/a/index.js:1:1 [high confidence, confirmed]

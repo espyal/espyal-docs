@@ -1,6 +1,6 @@
 # Known limitations
 
-What Espyal 0.5.0 and espyal-queries 0.5.0 do not analyse, and what they approximate. A scan without findings means no
+What Espyal 0.6.0 and espyal-queries 0.6.0 do not analyse, and what they approximate. A scan without findings means no
 rule matched, not that a workflow is safe. Two rules hold throughout:
 
 - **Unknown is explicit.** Where analysis stops, a trace ends with a named reason ([flow boundaries](semantics/flow-boundaries.md)).
@@ -10,8 +10,9 @@ For a short version, see [supported technologies](project/support.md).
 
 ## Outside the analysis
 
-- **Repository and organization settings:** branch protection, environment reviewers, default token permissions, secret
-  scopes and approval policies are not visible in the files.
+- **Repository and organization settings:** branch protection and secret scopes are not visible in the files. Environment
+  reviewers, default token permissions and approval policies are known only in a scan with the repository's
+  [settings](guides/repository-settings.md#limits).
 - **Other languages:** Python, PowerShell, `cmd`, zsh, fish and Terraform are not parsed. Of build tools, the
   commands their configuration names are analysed; configuration written as a program is not
   ([command semantics](semantics/command-semantics.md)). TypeScript and JSX files are not read; a TypeScript action is analysed through its compiled `.js` entry.

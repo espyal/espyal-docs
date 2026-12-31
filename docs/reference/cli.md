@@ -25,6 +25,9 @@ across all of them.
 | `-f, --force` | Replace an existing database (and its `.wal`). Without it, an existing file is an error |
 | `--max-command-depth <n>` | Most nested [commands defined by configuration files](../semantics/command-semantics.md#limits) (default 16) |
 | `--max-command-targets <n>` | Most commands defined by configuration files to analyse (default 2000) |
+| `--github [owner/name]` | Read the repository's [settings](../guides/repository-settings.md) from GitHub (default: the repository of the `origin` remote). Without this option nothing is asked |
+| `--settings <file>` | Use settings that `espyal github settings` wrote; nothing is asked |
+| `--token-file <file>` | File with a GitHub token (default: `$GITHUB_TOKEN`, `$GH_TOKEN`, else no token) |
 
 ```text
 $ espyal graph generate test/fixtures/repo -o graph.db
@@ -171,11 +174,12 @@ the findings. Findings are never stored. A pack located inside `<repository>` is
 | `-o, --output <file>` | write to a file instead of stdout |
 | `--db <file>` | also write the graph database to `<file>` (reusable with `graph findings`), then run the rules on it opened read-only. An existing file is refused before any work: `[!] <file> exists: scan --db never overwrites a database` (there is no `--force`) |
 | `--timings` | print phase timings, peak RSS and output size to stderr |
-| `--max-command-depth <n>`, `--max-command-targets <n>` | as for `graph generate` |
+| `--max-command-depth <n>`, `--max-command-targets <n>`, `--github`, `--settings`, `--token-file` | as for `graph generate` |
+| `--show-blocked` | also show findings that settings of the repository on GitHub keep from being reachable |
 
 ```text
 $ espyal scan pos-issue-title --queries espyal-queries --rules injection/expression-in-run
-espyal 0.5.0, query pack espyal-queries@0.5.0, 1 rule(s): 1 finding(s), 0 unknown flow(s), 0 bound(s) hit, 0 rule error(s)
+espyal 0.6.0, query pack espyal-queries@0.6.0, 1 rule(s): 1 finding(s), 0 unknown flow(s), 0 bound(s) hit, 0 rule error(s)
 
 HIGH injection/expression-in-run .github/workflows/triage.yml:14:17 [high confidence, confirmed]
   An attacker-controlled value is substituted into the script of this run: step before the shell parses it
@@ -187,8 +191,13 @@ HIGH injection/expression-in-run .github/workflows/triage.yml:14:17 [high confid
 
 Runs a pack's rules over an existing database, opened read-only; a database of another graph schema version is refused
 ([Database versions](#database-versions)). The flow graph is loaded from the database only if a flow rule runs. Options:
-`--queries`, `--rules`, `--format`, `-o`, `--timings`, as for `scan`. The same graph and pack give the same JSON as
+`--queries`, `--rules`, `--format`, `-o`, `--timings`, `--show-blocked`, as for `scan`. The same graph and pack give the same JSON as
 `scan`.
+
+### `espyal github settings <owner/name> [--token-file <file>]`
+
+Reads the [settings](../guides/repository-settings.md) of a repository from GitHub and prints them as JSON, for
+`--settings`.
 
 ### `espyal rules list [--queries <dir>] [--json]`
 
@@ -197,7 +206,7 @@ sets, name), in id order. `--json`: `{pack: {name, version, queryApi, graphSchem
 
 ```text
 $ espyal rules list --queries espyal-queries
-espyal-queries@0.5.0 (/…/espyal-queries): query API 1, graph schema [8]
+espyal-queries@0.6.0 (/…/espyal-queries): query API 1, graph schema [9]
 rule sets: default, metadata, strict
 48 rule(s):
   artifacts/untrusted-artifact-download  graph low [strict]  Privileged workflow downloads artifacts of another, possibly untrusted run
@@ -262,7 +271,7 @@ $ espyal graph findings s.db --queries espyal-queries --timings > /dev/null
 
 ```text
 $ espyal scan test/fixtures/query-repos/flow --queries test/fixtures/query-packs/failing
-espyal 0.5.0, query pack failing-pack@0.0.1, 1 rule(s): 0 finding(s), 0 unknown flow(s), 0 bound(s) hit, 1 rule error(s)
+espyal 0.6.0, query pack failing-pack@0.0.1, 1 rule(s): 0 finding(s), 0 unknown flow(s), 0 bound(s) hit, 1 rule error(s)
 error failing/no-node: no node not-a-node
 [!] rule failing/no-node failed: no node not-a-node
 ```
@@ -273,7 +282,7 @@ Every command is also available from Node.js: [Node.js API](../api/index.md).
 
 ## Database versions
 
-Every database records `Meta.schemaVersion` (8 in Espyal 0.5.0). `inspect`, `stats`, `flow`, `resources`, `export` and `graph findings` refuse a
+Every database records `Meta.schemaVersion` (9 in Espyal 0.6.0). `inspect`, `stats`, `flow`, `resources`, `export` and `graph findings` refuse a
 database of another version before running any query:
 
 ```text

@@ -17,6 +17,7 @@ const sidebars: SidebarsConfig = {
             "getting-started/quickstart",
             "guides/results",
             "guides/configuration",
+            "guides/repository-settings",
             "guides/troubleshooting",
         ], false),
         category("CLI Reference", ["reference/cli-overview", "reference/cli"]),

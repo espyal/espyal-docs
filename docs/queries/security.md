@@ -121,7 +121,7 @@ The engine's tests load deliberately hostile packs and assert the outcome. Only 
 | pack inside the scanned repository | `resolvePack` unit test (directly and through a symlink); `espyal scan test/fixtures --queries test/fixtures/query-packs/basic` | refused; exit 2 |
 | no pack and no network | `updateSnapshot` unit test, `fetch` failing | exit 2, never the current directory |
 | a failed, invalid or incompatible update | `updateSnapshot` unit test | the local snapshot stays |
-| a manifest for another API | `incompatible/package.json`: `queryApi 2`, `graphSchema [8]` | refused before evaluation; exit 2 |
+| a manifest for another API | `incompatible/package.json`: `queryApi 2`, `graphSchema [9]` | refused before evaluation; exit 2 |
 
 Not covered by a test: the heap cap, file-system writes, worker threads, native addons, and the network on Node 25 or
 later (the permission model's own guarantees there are Node's).

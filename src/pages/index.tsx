@@ -69,7 +69,7 @@ export default function Home() {
                             <li><code className={styles.node}>EnvironmentEntry TOKEN</code><span className={styles.edge}>Local JavaScript action · environment binding</span></li>
                             <li><code className={styles.node}>CallExpression</code><span className={styles.edge}>.github/actions/a/index.js:1:1 · log call</span></li>
                         </ol>
-                        <figcaption className={styles.findingCaption}>An Espyal 0.3.0 finding with eight evidence hops. <Link to="/guides/secret-log-example">Reproduce the example and fix it</Link>.</figcaption>
+                        <figcaption className={styles.findingCaption}>An Espyal finding with eight evidence hops. <Link to="/guides/secret-log-example">Reproduce the example and fix it</Link>.</figcaption>
                     </figure>
                 </section>
 

@@ -1,6 +1,6 @@
 # Known limitations
 
-What Espyal 0.4.0 and espyal-queries 0.4.2 do not analyse, and what they approximate. A scan without findings means no
+What Espyal 0.5.0 and espyal-queries 0.5.0 do not analyse, and what they approximate. A scan without findings means no
 rule matched, not that a workflow is safe. Two rules hold throughout:
 
 - **Unknown is explicit.** Where analysis stops, a trace ends with a named reason ([flow boundaries](semantics/flow-boundaries.md)).
@@ -12,8 +12,9 @@ For a short version, see [supported technologies](project/support.md).
 
 - **Repository and organization settings:** branch protection, environment reviewers, default token permissions, secret
   scopes and approval policies are not visible in the files.
-- **Other languages:** Python, PowerShell, `cmd`, zsh, fish, Dockerfiles, Terraform, and build-tool configuration are not
-  parsed. TypeScript and JSX files are not read; a TypeScript action is analysed through its compiled `.js` entry.
+- **Other languages:** Python, PowerShell, `cmd`, zsh, fish and Terraform are not parsed. Of build tools, the
+  commands their configuration names are analysed; configuration written as a program is not
+  ([command semantics](semantics/command-semantics.md)). TypeScript and JSX files are not read; a TypeScript action is analysed through its compiled `.js` entry.
 - **External actions** without an [action summary](reference/external-actions.md), Docker actions, and remote reusable
   workflows. Nothing is assumed to flow from their inputs to their outputs.
 - **External programs** such as `gh`, `git`, `jq` and `curl`: values passed as arguments end there. A documented set of
@@ -69,8 +70,8 @@ The full list, with the effect of each gap, is in [Unsupported JavaScript featur
 - Writes to `GITHUB_ENV`, `GITHUB_OUTPUT` and files are found in parsed shell and JavaScript only. A Python script or an
   unsupported action that writes them is not seen, so later reads stay unknown.
 - The deprecated `::set-output` and `::save-state` commands do not set outputs or state.
-- Files are tracked through redirections, `tee`, `cat` and modelled JavaScript APIs. The effects of `cp`, `mv`, `rm`,
-  `tar` and `git` on files are not.
+- Files are tracked through redirections, `tee`, `cat`, `cp` and `mv` of one file, `curl -o`, `wget -O`, file operands of
+  common filters, and modelled JavaScript APIs. The effects of `rm`, `tar`, `git` and copied directories are not.
 - The repository's own files are assumed to be in the workspace. Another checked-out revision is marked, not analysed.
 - Artifacts and caches match by name and key pattern, so links between runs are `possible`
   ([details](reference/external-actions.md#limits)).

@@ -12,18 +12,18 @@ The engine and the pack are versioned independently. What ties them together is 
 | Version | Where | Current |
 | --- | --- | --- |
 | Query API | `QUERY_API`; changes only for breaking changes | `1` |
-| Graph schemas the query API describes | `GRAPH_SCHEMAS` | `[7]` |
+| Graph schemas the query API describes | `GRAPH_SCHEMAS` | `[8]` |
 | Graph schema the engine writes and reads | `SCHEMA_VERSION`; recorded in every database as `Meta.schemaVersion` ([Database versions](../reference/cli.md#database-versions)) | `7` |
-| Engine | `espyal/package.json` `version`; `tool.version` in results | `0.4.0` |
-| Pack | `espyal-queries/version.txt` and `package.json` `version`; `pack.version` in results, SARIF `tool.extensions[0].version` | `0.4.2` |
+| Engine | `espyal/package.json` `version`; `tool.version` in results | `0.5.0` |
+| Pack | `espyal-queries/version.txt` and `package.json` `version`; `pack.version` in results, SARIF `tool.extensions[0].version` | `0.5.0` |
 
 ## The pack manifest
 
 ```json
 {
     "name": "espyal-queries",
-    "version": "0.4.2",
-    "espyal": { "queryApi": 1, "graphSchema": [7] }
+    "version": "0.5.0",
+    "espyal": { "queryApi": 1, "graphSchema": [8] }
 }
 ```
 
@@ -38,14 +38,14 @@ The engine and the pack are versioned independently. What ties them together is 
 `SCHEMA_VERSION`. Otherwise it throws `QueryPackError` (exit 2), naming both sides:
 
 ```text
-query pack <name>@<version> declares queryApi <queryApi> and graphSchema <graphSchema>; this espyal provides queryApi 1 and graph schema 7. Use a pack release for query API 1 / graph schema 7 (package.json "espyal": {"queryApi": 1, "graphSchema": [7]})
+query pack <name>@<version> declares queryApi <queryApi> and graphSchema <graphSchema>; this espyal provides queryApi 1 and graph schema 8. Use a pack release for query API 1 / graph schema 8 (package.json "espyal": {"queryApi": 1, "graphSchema": [8]})
 ```
 
 The declared values are printed as JSON, `null` when absent. For example:
 
 ```text
 $ espyal rules list --queries ./future-pack
-[!] query pack future-pack@9.0.0 declares queryApi 2 and graphSchema [8]; this espyal provides queryApi 1 and graph schema 7. Use a pack release for query API 1 / graph schema 7 (package.json "espyal": {"queryApi": 1, "graphSchema": [7]})
+[!] query pack future-pack@9.0.0 declares queryApi 2 and graphSchema [8]; this espyal provides queryApi 1 and graph schema 8. Use a pack release for query API 1 / graph schema 8 (package.json "espyal": {"queryApi": 1, "graphSchema": [8]})
 ```
 
 Other manifest errors (all exit 2):
@@ -58,7 +58,7 @@ Other manifest errors (all exit 2):
 | no `name` / `version` | not an error; shown as `(unnamed)` / `(no version)` |
 
 **What the check does not cover.** Only the query API and the graph schema are checked. A pack can rely on graph facts an
-engine release adds without a schema change: espyal-queries 0.4.0 and later need espyal 0.2.0 (unresolved script paths that READ
+engine release adds without a schema change: espyal-queries 0.4.0 needed espyal 0.2.0 (unresolved script paths that READ
 their file, variable-held paths, encoder transforms, among others), yet espyal 0.1.0 loads it without an error and
 silently misses those detections. No engine version range is enforced; the pack's `CHANGELOG.md` and README name the
 engine it needs, and both versions appear in every result (`tool.version`, `pack.version`).

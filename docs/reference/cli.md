@@ -15,13 +15,16 @@ Errors exit with code 1, except for the query commands' codes 2 and 3 ([Exit cod
 Parses every `*.yml`/`*.yaml`, `*.sh`/`*.bash`, `*.js`/`*.mjs`/`*.cjs` and extensionless shell- or node-shebang file
 (at most 1 MiB) under `<repository>` (skipping `.git`, `node_modules` and symlinks) into a new database: YAML and
 GitHub Actions semantics, inline `run:` scripts and repository shell files parsed with sh-syntax, JavaScript
-files parsed with `@babel/parser` (the snapshot's `package.json` files decide `.js` module systems), data flow
+files parsed with `@babel/parser` (the snapshot's `package.json` files decide `.js` module systems), the
+configuration files that [development tools](../semantics/command-semantics.md) in these scripts use, data flow
 across all of them.
 
 | Option | |
 | --- | --- |
 | `-o, --output <file>` | Database to create (required) |
 | `-f, --force` | Replace an existing database (and its `.wal`). Without it, an existing file is an error |
+| `--max-command-depth <n>` | Most nested [commands defined by configuration files](../semantics/command-semantics.md#limits) (default 16) |
+| `--max-command-targets <n>` | Most commands defined by configuration files to analyse (default 2000) |
 
 ```text
 $ espyal graph generate test/fixtures/repo -o graph.db
@@ -45,6 +48,7 @@ repository is executed, no dependency is installed and no module is fetched.
 | bindings | `BINDS_INPUT` and `BINDS_OUTPUT` edge counts, and the number of distinct invocation sites they belong to |
 | external actions | external `CALLS_ACTION` sites summarised / opaque, opaque ones at an unsupported version of a modelled action, and summarised sites per `ActionModel` |
 | shell | inline scripts parsed / unsupported / ambiguous / with syntax errors; shell files parsed / unsupported / with syntax errors; bash AST nodes; interpolations |
+| commands | (`--json`) commands whose work a configuration file defines: `configured`, `targets`, `byResolution`, `unresolved` by reason, `byModel`, `limited` |
 | javascript | JavaScript files; parsed (a `Program` contained by the `File`); not parsed (`File.props.notParsed`: over 1 MiB or nested too deeply); files with `JS_SYNTAX` diagnostics; JavaScript AST nodes |
 | data flow | `FLOWS_TO` count, `READS` and `WRITES` counts; `FLOWS_TO` by `kind`, `certainty`, `call` and `channel` (`--json`: also by `via`, `crosses` and `source`: native `-` or `summary`) |
 | diagnostics | count per language and code |
@@ -167,10 +171,11 @@ the findings. Findings are never stored. A pack located inside `<repository>` is
 | `-o, --output <file>` | write to a file instead of stdout |
 | `--db <file>` | also write the graph database to `<file>` (reusable with `graph findings`), then run the rules on it opened read-only. An existing file is refused before any work: `[!] <file> exists: scan --db never overwrites a database` (there is no `--force`) |
 | `--timings` | print phase timings, peak RSS and output size to stderr |
+| `--max-command-depth <n>`, `--max-command-targets <n>` | as for `graph generate` |
 
 ```text
 $ espyal scan pos-issue-title --queries espyal-queries --rules injection/expression-in-run
-espyal 0.4.0, query pack espyal-queries@0.4.2, 1 rule(s): 1 finding(s), 0 unknown flow(s), 0 bound(s) hit, 0 rule error(s)
+espyal 0.5.0, query pack espyal-queries@0.5.0, 1 rule(s): 1 finding(s), 0 unknown flow(s), 0 bound(s) hit, 0 rule error(s)
 
 HIGH injection/expression-in-run .github/workflows/triage.yml:14:17 [high confidence, confirmed]
   An attacker-controlled value is substituted into the script of this run: step before the shell parses it
@@ -192,7 +197,7 @@ sets, name), in id order. `--json`: `{pack: {name, version, queryApi, graphSchem
 
 ```text
 $ espyal rules list --queries espyal-queries
-espyal-queries@0.4.2 (/…/espyal-queries): query API 1, graph schema [7]
+espyal-queries@0.5.0 (/…/espyal-queries): query API 1, graph schema [8]
 rule sets: default, metadata, strict
 48 rule(s):
   artifacts/untrusted-artifact-download  graph low [strict]  Privileged workflow downloads artifacts of another, possibly untrusted run
@@ -257,7 +262,7 @@ $ espyal graph findings s.db --queries espyal-queries --timings > /dev/null
 
 ```text
 $ espyal scan test/fixtures/query-repos/flow --queries test/fixtures/query-packs/failing
-espyal 0.4.0, query pack failing-pack@0.0.1, 1 rule(s): 0 finding(s), 0 unknown flow(s), 0 bound(s) hit, 1 rule error(s)
+espyal 0.5.0, query pack failing-pack@0.0.1, 1 rule(s): 0 finding(s), 0 unknown flow(s), 0 bound(s) hit, 1 rule error(s)
 error failing/no-node: no node not-a-node
 [!] rule failing/no-node failed: no node not-a-node
 ```
@@ -268,7 +273,7 @@ Every command is also available from Node.js: [Node.js API](../api/index.md).
 
 ## Database versions
 
-Every database records `Meta.schemaVersion` (7 in Espyal 0.4.0). `inspect`, `stats`, `flow`, `resources`, `export` and `graph findings` refuse a
+Every database records `Meta.schemaVersion` (8 in Espyal 0.5.0). `inspect`, `stats`, `flow`, `resources`, `export` and `graph findings` refuse a
 database of another version before running any query:
 
 ```text

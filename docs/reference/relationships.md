@@ -411,6 +411,28 @@ the bash AST node), `FLOWS_TO` (new `via` values in [Shell data flow](../semanti
 | Limitations | Existence in the runner's workspace is assumed from the repository snapshot (`assumed-checkout`); dynamic paths, `PATH` lookups, absolute paths, function-internal relative calls and `$GITHUB_ACTION_PATH` in shell files stay unresolved; `source` does not search `PATH` |
 | Example | `ShellCommand(./scripts/x.sh) -[CALLS_SCRIPT k=./scripts/x.sh {mode: execute, interpreter: shebang, workspace: assumed-checkout}]-> File(scripts/x.sh)`; `ShellCommand(python3) -[CALLS_SCRIPT {mode: interpreter, language: python}]-> File(tools/gen.py)`; `ShellCommand(source) -[CALLS_SCRIPT]-> UnresolvedReference {reason: dynamic path}` |
 
+### RESOLVES_TO
+
+| Field | |
+| --- | --- |
+| Source | `ShellCommand` of a tool with a [command model](../semantics/command-semantics.md) |
+| Destination | a `BuildTarget` or `Hook`, or an `UnresolvedReference {kind: command, reason, config?}` |
+| Direction | command → what the repository's configuration makes it run |
+| Properties | `props`: `{order, dir?, resolution: definite \| conditional \| possible, reason?, model, isolated?, install?, cyclic?, workspace: "assumed-checkout"}` |
+| Classification | semantic (invocation of configured code). The target `EXECUTES` a `ShellProcess` when its code is analysed |
+| Limitations | Existence in the runner's workspace is assumed from the repository snapshot |
+| Example | `ShellCommand(npm) -[RESOLVES_TO {order: 1, dir: ".", resolution: definite, model: npm}]-> BuildTarget(build)` |
+
+### CONFIGURED_BY
+
+`ShellCommand` → the configuration `File` that decides what the command runs. No properties.
+
+Between `BuildTarget`s, `DEPENDS_ON` is a make prerequisite.
+
+Flows across a resolved `RESOLVES_TO` are call edges as below, except into an image build (`isolated`).
+
+### Flows into scripts
+
 Flows across a resolved `CALLS_SCRIPT` are call edges with `site` = the command (arguments → `ShellParameter`,
 exported variables → `EnvironmentEntry`, stdout back; for `source`: free reads → `ImplicitInput`, assignments →
 `CallOutput`).

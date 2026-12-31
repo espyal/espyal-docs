@@ -5,6 +5,26 @@ description: What changed in each Espyal and espyal-queries release, how to upgr
 
 # Release notes
 
+## Espyal 0.5.0 and espyal-queries 0.5.0
+
+- **Commands are resolved to what the repository's configuration makes them run**: package scripts, make, just, task and
+  mise, Python runners, hook managers, container builds and release tools, also through several of them. The code is
+  analysed with the workflow. See [command semantics](../semantics/command-semantics.md).
+- Tools whose configuration is a program (Gradle, ESLint, pytest, Terraform …) are linked to that file, with the reason
+  why what they run is not resolved.
+- `npx`, `uv run`, `timeout` and similar programs are seen as the command they run.
+- `curl -o`, `wget -O`, `cp`, `mv` and the file operands of common filters are file reads and writes.
+- New options `--max-command-depth` and `--max-command-targets`.
+- New rules: [`injection/tool-variable`](/security-rules/injection/tool-variable) and, in the strict set,
+  [`dependencies/unpinned-hook`](/security-rules/dependencies/unpinned-hook).
+- The untrusted checkout rules know every tool above, not a fixed list of names. Expect new findings for commands such as
+  `pre-commit install-hooks`, `task`, `just` or a linter after a pull request checkout, and none for
+  `npm ci --ignore-scripts`.
+- `permissions/excessive-permissions` and `artifacts/untrusted-artifact-published` look into configured scripts.
+
+The graph schema is **8** (query API still 1). Upgrade both components together: Espyal 0.5.0 refuses packs for schema 7,
+and pack 0.5.0 is refused by older engines. Regenerate stored databases.
+
 ## Espyal 0.4.0 and espyal-queries 0.4.2
 
 - **Rules can declare `red: true`**, eligible for Espyal Red: a violation can lead to a compromise that reaches others.

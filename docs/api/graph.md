@@ -38,10 +38,10 @@ const flow = FlowGraph.fromGraph(graph);
 console.log(summary.files, graph.nodes.size, flow.nodes.size);
 ```
 
-| Operation | Contract in Espyal 0.4.0 |
+| Operation | Contract in Espyal 0.5.0 |
 | --- | --- |
-| `generate(root)` | Synchronously discovers and parses a checkout. Returns `graph`, `summary`, and `sources` for storage or inspection. |
-| `buildGraph(sources, name, paths?, packages?)` | Uses repository-relative POSIX paths and supplied text. Optionally pass the full file inventory and a read-only map of package manifest paths to contents for JavaScript resolution. |
+| `generate(root, limits?)` | Synchronously discovers and parses a checkout. Returns `graph`, `summary`, and `sources` for storage or inspection. |
+| `buildGraph(sources, name, paths?, packages?, commands?)` | Uses repository-relative POSIX paths and supplied text. Optionally pass the full file inventory and a read-only map of package manifest paths to contents for JavaScript resolution, and `commands.read(path)`, which returns the text of a tool's configuration file (`isCommandConfig` tells which names can be asked for) or null, with `commands.limits`. |
 | `discover(root, paths?)` | Returns sorted repository-relative source paths eligible for parsing. |
 | `repositoryFiles(root)` | Returns sorted paths to regular files, excluding symlinks, `.git`, and `node_modules`. |
 | `GraphDb.write(path, graph, sources, meta, force?)` | Persists a new database. Set `force` when you intend to replace an existing database. |

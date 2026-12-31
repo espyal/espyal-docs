@@ -105,7 +105,8 @@ Each `DERIVED_FROM` one bash AST node, same file and offsets. Details: [Shell se
 | --- | --- | --- | --- |
 | `ShellProcess` | script root, `Subshell`, `CmdSubst`, `ProcSubst`, pipeline element `Stmt`, background `Stmt`, `CoprocClause` | – | `kind` (`script`, `subshell`, `substitution`, `process-substitution`, `pipeline`, `background`, `coprocess`), `errexit`, `pipefail` |
 | `ShellFunction` | `FuncDecl` | function name | – |
-| `ShellCommand` | `CallExpr`, `DeclClause`, `LetClause` | static command name | `kind` (`assignment`, `builtin`, `function`, `source`, `script`, `interpreter`, `external`, `dynamic`), `argc`, `args`, `path`, `language`, `evaluates`, `cwd` |
+| `ShellCommand` | `CallExpr`, `DeclClause`, `LetClause` | static command name | `kind` (`assignment`, `builtin`, `function`, `source`, `script`, `interpreter`, `external`, `dynamic`), `argc`, `args`, `path`, `language`, `evaluates`, `cwd`, `effects`, `wrappers` ([command semantics](../semantics/command-semantics.md)) |
+| `BuildTarget`, `Hook` | the configuration `File` | script, target, task, recipe or hook id | `dir` (the directory it starts in, `?` unknown), `isolated`, `reason` (why its code is not analysed); location: its definition; `language: config` |
 | `ShellVariable` | first occurrence | variable name | `scope` (`program`, `function-local`), `exported` |
 | `ShellParameter` | script root / `FuncDecl` | `$1`, `$@` … | `index` |
 | `StandardStream` | command / process AST node | `stdin`, `stdout`, `stderr` | `stream` |
@@ -211,6 +212,7 @@ first referenced, `DECLARES`d by its `Context`. They stand for identities, never
 | `Secret` | secret name, upper-cased | `provider` (`external`; `github` for `GITHUB_TOKEN`) |
 | `Variable` | configuration variable name, upper-cased | `provider: external` |
 | `Global` (`language: javascript`) | a Node.js global (`process`, `console`, `JSON`, `require` in CommonJS, …) that a reference resolves to | `provider: node`; one per repository and name; not `DECLARES`d by a `Context` |
+| `CommandModel` | A development tool that Espyal has a [command model](../semantics/command-semantics.md) of | `documentation`; referred to by the `ShellCommand` (`REFERS_TO`) |
 | `ActionModel` | `owner/repo@version` of an applied [action summary](external-actions.md), one per (model, version) and repository | `action`, `version`, `provenance` (`official`, `third-party`), `manifest`, `revisions` (`{sha, tag}`), `tags`, `major`, `sources` (`{id, cite}` of every rule the model cites), `limitations`, `unknown` (unmodelled effects with rules), `source: summary`, `model` (its own id), `rule: [RV1]`; referred to by the external `ExternalReference` (`REFERS_TO`); not `DECLARES`d by a `Context` |
 | `RunnerVariable` | a documented default environment variable (`GITHUB_EVENT_PATH`, `RUNNER_TEMP`, …) | `provider: runner`, `kind` (`file-command`, `path`, `value`); created when a shell read or file write uses it; not `DECLARES`d by a `Context` ([Runner variables](../semantics/yaml-bash-binding.md#runner-variables)) |
 
@@ -225,6 +227,7 @@ first referenced, `DECLARES`d by its `Context`. They stand for identities, never
 | `UnresolvedReference` | `bash` | A script, source or interpreter file operand that cannot be resolved. One per site | the path text | `kind` (`script`, `source`, `interpreter`), `reason` | the path word; `DERIVED_FROM` it |
 | `UnresolvedReference` | `github-actions` | A JavaScript action entry (`runs.pre`/`main`/`post`) with no file in the repository. One per action and key | the entry text | `kind: entry`, `reason` | the entry scalar |
 | `UnresolvedReference` | `javascript` | A name with no declaration that is not a Node.js global (one per module and name); an import whose target cannot be found (one per site); a callee that is not a known function (one per call) | the name; the specifier; the callee's display name | names: `name`, `reason`; imports: `kind: module`, `reason`; callees: `kind: callee`, `reason` | the first reference / the import site / the call; `DERIVED_FROM` it |
+| `ExternalReference` | `config` | A pre-commit hook of another repository, referred to by its `Hook` | repository | `kind: hook`, `repository`, `ref`, `hook` | none |
 | `ExternalReference` | `javascript` | A module outside the repository (a package, a Node.js builtin), a global's member or a builtin method that a call or import targets. One per repository and name | `specifier[.member]`, `name.member` | `of` (`module`, `global`, `method`; `wrapper`, an unmodelled github-script wrapper API: `octokit`, `getOctokit`, `@actions/glob`, `@actions/io`, `require`, `__original_require__`), `specifier` or `name`, `member` | none |
 
 ## Diagnostic layer (`layer: diagnostic`)

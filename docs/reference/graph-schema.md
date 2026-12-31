@@ -1,6 +1,6 @@
 # Graph schema
 
-The public shape of an Espyal graph (schema version 7). Per-type detail is in [Node types](node-types.md) and [Relationships](relationships.md).
+The public shape of an Espyal graph (schema version 8). Per-type detail is in [Node types](node-types.md) and [Relationships](relationships.md).
 
 ## Node columns
 

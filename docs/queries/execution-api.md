@@ -93,9 +93,9 @@ The check of `after` chains across a pack (`validateChains`) runs inside `loadQu
 
 ## Running rules
 
-### `openRepository(dir)`
+### `openRepository(dir, limits?)`
 
-`openRepository(dir: string): Promise<{db: GraphDb; flow: FlowGraph}>` builds the graph of
+`openRepository(dir: string, limits?: {maxCommandDepth?, maxCommandTargets?}): Promise<{db: GraphDb; flow: FlowGraph}>` builds the graph of
 the repository at `dir` in memory, loads it into an in-memory LadybugDB database and builds the flow graph from the
 in-memory graph. Nothing is written to disk. Close `db` when done. The database is **writable** (LadybugDB has no
 read-only in-memory mode), so run only rules that passed `loadQueryPack`'s validation on it.

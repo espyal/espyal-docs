@@ -201,12 +201,12 @@ for host code only.
 | `EsqRule`, `EsqGraphRule`, `EsqFlowRule`, `EsqRuleBase` | types | rules |
 | `EsqSelector`, `EsqBarrier`, `EsqBounds` | types | rule parts |
 | `Severity`, `Certainty`, `Confidence`, `Status`, `UncertaintyKind` | types | scales of rules and findings |
-| `NodeType` | type | the node types of graph schema 7 ([Node types](../reference/node-types.md)), plus any string: native AST types (`Pair`, `CallExpr`, `MemberExpression`, …) are node types too |
+| `NodeType` | type | the node types of graph schema 8 ([Node types](../reference/node-types.md)), plus any string: native AST types (`Pair`, `CallExpr`, `MemberExpression`, …) are node types too |
 | `Rel` | type | the relationship types of the schema ([Relationships](../reference/relationships.md)) |
 | `EndKind` | type | forward end kinds of `FlowGraph.boundary`, the values `unknowns` accepts ([Ends](../architecture/traversal.md#ends)) |
 | `InputRole` | type | an action input's role in an action model: `code`, `selector`, `destination`, `parameter`, `credential`, `data` |
 | `EsqFinding`, `EsqLocation`, `EsqEvidence`, `EsqPathNode`, `EsqPathEdge`, `EsqContext`, `EsqModel`, `EsqAnnotation`, `EsqUnknown`, `EsqResult`, `EsqRuleMeta` | types | results ([Query execution API](execution-api.md#result-schema)) |
-| `QUERY_API` (1), `GRAPH_SCHEMAS` (`[7]`) | constants | [Compatibility](compatibility.md) |
+| `QUERY_API` (1), `GRAPH_SCHEMAS` (`[8]`) | constants | [Compatibility](compatibility.md) |
 | `SEVERITIES`, `CERTAINTIES`, `END_KINDS`, `ANNOTATION_PARAMS` | constants | the lists the validator checks against |
 
 `requires.relationships` is checked against the schema's relationship list when the pack loads;
@@ -248,7 +248,7 @@ Queries run on LadybugDB 0.21.2 over Espyal's storage layout ([Graph schema](../
 
 Definitions that two rules share belong in `lib/`. A library module has no default export.
 
-The modules of `espyal-queries` 0.4.2 are useful as patterns. A pack cannot import files from another pack, so copy what
+The modules of `espyal-queries` 0.5.0 are useful as patterns. A pack cannot import files from another pack, so copy what
 you need; the pack is MIT-licensed. These modules are not a stable API and can change between pack versions.
 
 | Module | Role | Main exports |

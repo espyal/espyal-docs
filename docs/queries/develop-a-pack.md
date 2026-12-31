@@ -3,7 +3,7 @@ title: Create and distribute a query pack
 description: Write a data-only Espyal rule, validate its selectors, test a fixed control, and package the result.
 ---
 
-A query pack is a directory with a manifest and one or more `.esq` rules. These examples use Espyal 0.4.0, query API 1, and graph schema 7. Work from the directory above `my-pack`.
+A query pack is a directory with a manifest and one or more `.esq` rules. These examples use Espyal 0.5.0, query API 1, and graph schema 8. Work from the directory above `my-pack`.
 
 ## Define the pack
 
@@ -15,7 +15,7 @@ Create `my-pack/package.json` with these fields.
   "version": "0.1.0",
   "type": "module",
   "files": ["rules", "lib"],
-  "espyal": { "queryApi": 1, "graphSchema": [7] }
+  "espyal": { "queryApi": 1, "graphSchema": [8] }
 }
 ```
 

@@ -18,6 +18,7 @@ const sidebars: SidebarsConfig = {
             "guides/results",
             "guides/configuration",
             "guides/repository-settings",
+            "guides/attack-chains",
             "guides/troubleshooting",
         ], false),
         category("CLI Reference", ["reference/cli-overview", "reference/cli"]),

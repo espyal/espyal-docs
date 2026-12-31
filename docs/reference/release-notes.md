@@ -5,6 +5,18 @@ description: What changed in each Espyal and espyal-queries release, how to upgr
 
 # Release notes
 
+## Espyal 0.7.0 and espyal-queries 0.7.0
+
+- **Attack chains.** A scan follows findings to what they lead to: a job that publishes to PyPI, npm, GitHub Releases or a
+  container registry. Each step says what was read, what is unknown, which control stops it, and whether a person of the
+  project has to act. See [attack chains](../guides/attack-chains.md).
+- Findings are the same as in 0.6.0. Chains are separate, and are not counted as findings.
+- New kinds of rule for query packs, `capability` and `consequence`:
+  [how to write them](../queries/authoring.md#capability-and-consequence-rules).
+- `--github` also reads what the default branch requires. Settings files of 0.6.0 still work.
+
+The graph schema stays **9** and the query API **1**. Espyal 0.6.0 cannot load pack 0.7.0, so upgrade the engine first.
+
 ## Espyal 0.6.0 and espyal-queries 0.6.0
 
 - **Settings on GitHub.** `espyal scan --github` reads what the files do not say: environments and their reviewers,

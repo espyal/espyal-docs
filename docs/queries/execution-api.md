@@ -152,6 +152,7 @@ All types are exported from `@espyal/espyal/query`.
 | `graphSchema` | number | the database's `Meta.schemaVersion` |
 | `rules` | `EsqRuleMeta[]` | the reported rules' metadata, in id order ([Rule metadata](metadata.md)) |
 | `findings` | `EsqFinding[]` | suppressed ones included; sorted by file (findings without a file last), line, column, rule id, finding id |
+| `capabilities`, `sinks`, `chains` | `EsqCapability[]`, `EsqChainSink[]`, `EsqChain[]`, optional | set when capability or consequence rules ran ([below](#esqchain)). `hideBlocked` also removes those of hidden findings |
 | `unknowns` | `EsqUnknown[]` | opaque and truncated flows; sorted by rule id, reason, end file, line, column, then content |
 | `errors` | `{ruleId, message}[]` | rules that failed, in execution order |
 
@@ -187,6 +188,21 @@ All types are exported from `@espyal/espyal/query`.
 | `step` | flow rules: the path's intermediate nodes, each once; with an `anchor`, also the row's own node (the flow's end) |
 | `evidence` | graph rules only: the row's `evidence` nodes |
 | `annotation` | the location of each interceptor row |
+
+### `EsqChain`
+
+| Field | Type | Content |
+| --- | --- | --- |
+| `id` | string | 16 hex digits: from the rule, the finding and the place of the sink |
+| `ruleId`, `target`, `severity`, `message` | | from the consequence rule |
+| `findingId` | string | the `id` of the finding it starts from. That finding is not in `findings` when its rule was not selected |
+| `state` | `confirmed \| conditional \| unknown \| blocked` | the weakest one of the steps |
+| `interaction` | `none \| maintainer` | whether a step needs a person of the project |
+| `sink` | `EsqChainSink` | `ruleId`, `target`, `location`, and the `job` it runs in |
+| `steps` | `EsqChainStep[]` | in order, the finding first: `ruleId`, `location`, `state`, `interaction`, `text`, `evidence?` |
+
+`EsqCapability` has `ruleId`, `findingId`, `location`, `state`, `interaction` and `steps`. `sinks` lists every sink, also those that no
+finding reaches. Chains are sorted by state, interaction, rule and place.
 
 ### `EsqLocation`
 
@@ -246,7 +262,7 @@ written to disk and opened read-only, and from both combined ("is deterministic"
 | SARIF | From |
 | --- | --- |
 | `$schema`, `version` | `https://json.schemastore.org/sarif-2.1.0.json`, `2.1.0` |
-| `runs[0].tool.driver` | `name: "espyal"`, `version`, `properties: {queryApi, graphSchema}` |
+| `runs[0].tool.driver` | `name: "espyal"`, `version`, `properties: {queryApi, graphSchema, sinks?}` |
 | `runs[0].tool.extensions[0]` | the pack: `name`, `version`, `rules` (metadata mapping in [Rule metadata](metadata.md#where-metadata-appears)) |
 | `results[].ruleId`, `rule` | the rule id, its index in the extension's rules, `toolComponent: {index: 0}` |
 | `results[].level` | from severity: `info`/`low` → `note`, `medium` → `warning`, `high`/`critical` → `error` |
@@ -256,7 +272,7 @@ written to disk and opened read-only, and from both combined ("is deterministic"
 | `results[].codeFlows[0].threadFlows[0].locations` | flow findings: one location per path node, message `<node>; <kind> via <via> (<certainty>)` (plus the summary model and its rules), the last with the landing detail; `nestingLevel` = call-string length; `kinds: ["call"]` / `["return"]` after an `enter` / `exit` edge |
 | `results[].partialFingerprints` | `{"espyal/v1": <finding id>}` |
 | `results[].suppressions` | for a suppressed finding: `[{kind: "external", status: "accepted", justification: <reason>}]` |
-| `results[].properties` | `severity`, `confidence`, `status`, `explanation`, `uncertainty`, `context`, `provenance`, `annotations`, `dedupKey` |
+| `results[].properties` | `severity`, `confidence`, `status`, `explanation`, `uncertainty`, `context`, `provenance`, `annotations`, `dedupKey`, `chains` |
 | `invocations[0].executionSuccessful` | `true` when no rule failed |
 | `invocations[0].toolExecutionNotifications` | rule errors (`error`, descriptor `espyal.rule-error`), opaque flows (`note`, `espyal.unknown-flow`), bounds (`warning`, `espyal.truncated`), each with `associatedRule` and the end location |
 
@@ -275,6 +291,8 @@ espyal <version>, query pack <name>@<version>, <n> rule(s): <n> finding(s) (<n> 
   at <type> "<name>", from <source type> "<name>" <file:line:col> (<hops> hop(s), <certainty>)
   in <workflow> / <job> / <step> on <triggers> (any-caller)
   ? <uncertainty kind>: <detail>
+  leads to <target> <file:line:col> [<state>, needs a person of the project]
+    <state>: <step>
 unknown <rule>: <end> <file:line:col>: <end kind>: <detail>
 bound <rule>: <end>: bound: <detail>
 error <rule>: <message>

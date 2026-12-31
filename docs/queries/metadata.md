@@ -12,7 +12,7 @@ A pack with any metadata error is refused (exit 2).
 | Field | Type | Required | Check | Meaning |
 | --- | --- | --- | --- | --- |
 | `id` | string | yes | `^[A-Za-z0-9][\w.\-/]*$`, unique in the pack | stable identifier ([Ids](#ids)) |
-| `kind` | `graph \| flow` | yes | one of the two | rule kind ([Rule fields](authoring.md#rule-fields)) |
+| `kind` | `graph \| flow \| capability \| consequence` | yes | one of the four | rule kind ([Rule fields](authoring.md#rule-fields)) |
 | `name` | string | yes | non-empty | short human title |
 | `message` | string | yes | non-empty | the one-line message of every finding |
 | `description` | string | yes | non-empty | what the rule detects and why it matters |
@@ -28,7 +28,8 @@ A pack with any metadata error is refused (exit 2).
 | `tags` | string[] | no | non-empty strings | free-form tags (SARIF `properties.tags`) |
 | `ruleset` | string[] | no | non-empty strings | named rule sets the rule belongs to ([Rule sets](#rule-sets)) |
 | `red` | boolean | no | true or false | eligible for Espyal Red: a violation can lead to a compromise that reaches others. Independent of `severity` and `ruleset`; missing means false |
-| `after` | string[] | no | non-empty; known ids; acyclic | rules that run first ([chaining](architecture.md#chaining-with-after)) |
+| `target` | string | consequence rules | `^[A-Za-z0-9][\w.\-/]*$` | what is reached ([chains](authoring.md#capability-and-consequence-rules)) |
+| `after` | string[] | no | non-empty; known ids; acyclic | rules that run first; for a capability or consequence rule, those of all its links ([chaining](architecture.md#chaining-with-after)) |
 
 `interceptors`, `exclusions`, `bounds` and the selector fields are queries, not metadata: they are left out of results
 (`EsqRuleMeta`) and shown only by `espyal rules explain`. Fields the validator does not
@@ -100,7 +101,7 @@ The engine attaches no meaning to set names. The pack's rules name `default` and
 
 ```text
 $ espyal rules list --queries espyal-queries
-espyal-queries@0.6.0 (/…/espyal-queries): query API 1, graph schema [9]
+espyal-queries@0.7.0 (/…/espyal-queries): query API 1, graph schema [9]
 rule sets: default, metadata, strict
 48 rule(s):
   artifacts/untrusted-artifact-download  graph low [strict]  Privileged workflow downloads artifacts of another, possibly untrusted run

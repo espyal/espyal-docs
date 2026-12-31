@@ -122,6 +122,21 @@ If an `after` rule failed or is missing from the run, the chained rule fails wit
 Selecting a chained rule with `--rules` runs its `after` rules; their findings are reported only when they are selected
 themselves.
 
+### Chains
+
+Capability and consequence rules run after all findings are final, so they cannot change one. The engine
+(`src/query/chains.ts`) then:
+
+1. takes every unsuppressed finding as a start, with the state `confirmed`, `unknown` (a `possible` finding) or `blocked` (by a setting);
+2. runs the rules in the order of their `after`, each link with `$flagged` bound to what its own rules reached;
+3. appends each returned transition to the path it continues, and keeps the best path from a finding to a node: the surest state,
+   then the least interaction, then the fewest steps;
+4. reports a path that ends at a sink of a consequence rule as a chain.
+
+The rules decide whether a transition holds. The engine only joins, so a chain never says more than its steps. A rule that fails
+is in `errors`, and the rules after it fail too: they do not count as "no chain". A consequence rule reports at most 1,000 chains
+and says in `unknowns` when it reached that number.
+
 ### Bounds and truncation
 
 | Bound (`bounds`) | Default | Scope | When reached |

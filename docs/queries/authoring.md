@@ -80,7 +80,7 @@ described in [Rule metadata](metadata.md); this table lists every field with its
 | Field | Type | Required | Checked when the pack loads |
 | --- | --- | --- | --- |
 | `id` | string | yes | matches `^[A-Za-z0-9][\w.\-/]*$`; unique in the pack |
-| `kind` | `"graph" \| "flow"` | yes | one of the two |
+| `kind` | `"graph" \| "flow" \| "capability" \| "consequence"` | yes | one of the four |
 | `name`, `message`, `description`, `invariant`, `remediation` | string | yes | non-empty |
 | `severity` | `"info" \| "low" \| "medium" \| "high" \| "critical"` | yes | one of the five |
 | `references` | string[] | yes | at least one non-empty string |
@@ -112,6 +112,65 @@ Flow rules (`EsqFlowRule`):
 `match` on a flow rule, or `sources`, `sinks`, `barriers`, `unknowns`, `accept` or `summaries` on a graph rule, is an
 error ("applies to flow rules only"). Other top-level fields are not checked: a misspelt optional field is ignored
 silently (it still shows in `espyal rules explain`, but not in results, which carry a fixed set of metadata fields).
+
+### Capability and consequence rules
+
+These two kinds of rule do not report findings. They say what findings lead to, and their results are
+[chains](../guides/attack-chains.md). They have the metadata fields above, and not `after`, `interceptors`, `exclusions`,
+`bounds` or `red`.
+
+| Field | Kind | Type | Meaning |
+| --- | --- | --- | --- |
+| `links` | both | `EsqLink[]`, at least one | the ways in: a selector with its own `after`, a list of finding or capability rules |
+| `target` | consequence | string | what is reached, in one word, such as `npm` |
+| `sinks` | consequence | `EsqSelector \| EsqSelector[]` | where that happens. Each query returns `id` and `job`, the job it runs in |
+
+Each query of a link gets `$flagged`: the nodes that the rules of its `after` reached. For a finding that is its primary
+location, for a capability the node it returned. A link returns one row for each transition:
+
+| Column | Required | Meaning |
+| --- | --- | --- |
+| `from` | yes | the node of `$flagged` it starts at |
+| `id` | yes | the node it reaches. For a consequence, one of its `sinks` |
+| `text` | yes | what happens, or what stops it, as a sentence |
+| `state` | no | `confirmed` (default), `conditional`, `unknown` or `blocked` |
+| `interaction` | no | `none` (default) or `maintainer` |
+| `evidence` | no | ids of nodes that show it, such as the trigger or the control |
+
+```ts title="rules/consequences/nightly.esq"
+import type { EsqConsequenceRule, EsqSelector } from "espyal/query";
+
+const sinks: EsqSelector = {
+    cypher: `MATCH (j:Node {type: 'Job'}), (c:Node {type: 'ShellCommand', name: 'twine'})
+WHERE c.file = j.file AND c.startOffset >= j.startOffset AND c.endOffset <= j.endOffset
+RETURN c.id AS id, j.id AS job`,
+};
+
+export default {
+    id: "consequences/nightly",
+    kind: "consequence",
+    target: "pypi",
+    // name, message, description, severity, invariant, remediation, references
+    sinks,
+    links: [
+        {
+            after: ["capabilities/repository-write"],
+            uses: { sinks },
+            cypher: `MATCH (s:Node), (w:Node {type: 'Workflow'})-[:HAS_TRIGGER]->(t:Node {name: 'schedule'}), (x:Node)
+WHERE s.id IN $sinks AND w.file = s.file AND x.id IN $flagged
+RETURN x.id AS from, s.id AS id, 'The nightly run publishes the default branch' AS text, [t.id] AS evidence`,
+        },
+    ],
+} satisfies EsqConsequenceRule;
+```
+
+- **Return a row also when a control stops the step**, with `state: 'blocked'` and the control in `text` and `evidence`.
+  Without a row nobody can tell a stopped chain from one that was not looked for.
+- **What could not be read is `unknown`**, never `blocked`, and never left out.
+- **Say only what the step itself adds.** The engine takes the weakest state and the most interaction of the path.
+- A suppressed finding starts no chain. A finding that a setting blocks starts one that is `blocked`; one with the status
+  `possible` starts one that is `unknown`.
+- A rule cannot follow a consequence, and a finding rule cannot follow a capability.
 
 ## Selectors
 
@@ -205,9 +264,11 @@ for host code only.
 | `Rel` | type | the relationship types of the schema ([Relationships](../reference/relationships.md)) |
 | `EndKind` | type | forward end kinds of `FlowGraph.boundary`, the values `unknowns` accepts ([Ends](../architecture/traversal.md#ends)) |
 | `InputRole` | type | an action input's role in an action model: `code`, `selector`, `destination`, `parameter`, `credential`, `data` |
+| `EsqLink`, `EsqCapabilityRule`, `EsqConsequenceRule` | types | [rules for chains](#capability-and-consequence-rules) |
+| `EsqChain`, `EsqChainStep`, `EsqChainSink`, `EsqCapability`, `ChainState`, `Interaction` | types | their results |
 | `EsqFinding`, `EsqLocation`, `EsqEvidence`, `EsqPathNode`, `EsqPathEdge`, `EsqContext`, `EsqModel`, `EsqAnnotation`, `EsqUnknown`, `EsqResult`, `EsqRuleMeta` | types | results ([Query execution API](execution-api.md#result-schema)) |
-| `QUERY_API` (1), `GRAPH_SCHEMAS` (`[8]`) | constants | [Compatibility](compatibility.md) |
-| `SEVERITIES`, `CERTAINTIES`, `END_KINDS`, `ANNOTATION_PARAMS` | constants | the lists the validator checks against |
+| `QUERY_API` (1), `GRAPH_SCHEMAS` (`[9]`) | constants | [Compatibility](compatibility.md) |
+| `SEVERITIES`, `CERTAINTIES`, `END_KINDS`, `ANNOTATION_PARAMS`, `CHAIN_STATES`, `INTERACTIONS` | constants | the lists the validator checks against |
 
 `requires.relationships` is checked against the schema's relationship list when the pack loads;
 `requires.nodeTypes` is documentation, because native AST types are open-ended.
@@ -239,6 +300,7 @@ Queries run on LadybugDB 0.21.2 over Espyal's storage layout ([Graph schema](../
 | a query must start with `MATCH`, `OPTIONAL MATCH`, `WITH`, `UNWIND` or `RETURN` | – |
 | the `RETURN id` check only looks for the word `id` in the last `RETURN` clause | return `… AS id`; the engine checks every row's `id` when the rule runs |
 | a named path inside `EXISTS { … }` (`EXISTS { MATCH p = (a)-[:R*1..3]->(b) WHERE ALL(r IN rels(p) WHERE …) }`) silently matches nothing in LadybugDB 0.21.2, so the subquery is always false; the loader refuses it | filter the relationships in the pattern: `EXISTS { MATCH (a)-[:R*1..3 (r, n \| WHERE …)]->(b) }` |
+| a subquery in a `WITH` or `RETURN` column can fail with `Cannot evaluate expression with type PROPERTY` when the same `WITH` drops a node it reads, or when one `CASE` holds many subqueries | compute each condition as a column first, and keep the nodes they read in that `WITH` |
 | a query that compiles can still fail at run time, for example by returning an id that is no node | the rule is reported in `errors` and the CLI exits 3 |
 
 `=~` regular-expression matching and `EXISTS { MATCH … }` subqueries without named paths work (the pack's `lib/sources.esq`
@@ -248,7 +310,7 @@ Queries run on LadybugDB 0.21.2 over Espyal's storage layout ([Graph schema](../
 
 Definitions that two rules share belong in `lib/`. A library module has no default export.
 
-The modules of `espyal-queries` 0.6.0 are useful as patterns. A pack cannot import files from another pack, so copy what
+The modules of `espyal-queries` 0.7.0 are useful as patterns. A pack cannot import files from another pack, so copy what
 you need; the pack is MIT-licensed. These modules are not a stable API and can change between pack versions.
 
 | Module | Role | Main exports |

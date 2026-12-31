@@ -28,6 +28,7 @@ espyal scan . --settings settings.json
 | Environments: reviewers, custom protection rules, wait time, allowed branches | public, or *Actions: read* | whether `environment:` is an approval |
 | Switched-off workflows | public, or *Actions: read* | whether a workflow can start |
 | Recent `pull_request_target` runs (their outcome) | public, or *Actions: read* | whether GitHub blocks the event here |
+| What the default branch requires: pull requests, approving reviews, checks | public | whether an [attack chain](attack-chains.md) can pass through the default branch |
 | Actions policies: which events may start a workflow | *Administration: write* | whether a workflow can start |
 | Default token permissions, required pinning, approval of fork pull requests | *Administration: read* | confidence of rules about them |
 
@@ -66,5 +67,6 @@ A finding is hidden if every event that it needs is blocked. The text output say
 
 - Settings are as they were when they were read. The output names the time.
 - Branches that may deploy to an environment are recorded and not compared with the ref of a run.
-- Branch protection, rulesets and the names of secrets are not read.
+- Of classic branch protection only its presence and its checks are public. What reviews it requires is unknown then.
+- Who may bypass a ruleset, and the names of secrets, are not read.
 - A `workflow_run` workflow is not taken for blocked because the workflow it waits for is.

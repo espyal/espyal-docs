@@ -4,7 +4,7 @@ import { RuleSource } from "./ReleaseLinks";
 
 type Metadata = {
     id: string;
-    kind: "graph" | "flow";
+    kind: "graph" | "flow" | "capability" | "consequence";
     severity: string;
     description: string;
     invariant: string;
@@ -33,8 +33,10 @@ export default function RuleDetails({ rule }: { rule: Metadata }) {
         {Boolean(rule.requires?.relationships?.length) && <p>Graph relationships include {rule.requires?.relationships?.join(", ")}.</p>}
         <p>{rule.kind === "flow"
             ? "In a flow finding, read from the reported source to the sink and check any changes in call context, channel, and certainty."
+            : rule.kind === "capability" || rule.kind === "consequence"
+            ? "This rule reports no findings. It follows findings to what they lead to: read each step of the chain, its state and its reason."
             : "In a graph finding, read the primary location and related locations against the rule's stated invariant."}{" "}
-            <Link to="/guides/results">How to read evidence</Link>.
+            <Link to={rule.kind === "capability" || rule.kind === "consequence" ? "/guides/attack-chains" : "/guides/results"}>How to read evidence</Link>.
         </p>
         <h2 id="remediation">Remediation</h2>
         <p>{rule.remediation}</p>

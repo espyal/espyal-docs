@@ -32,6 +32,9 @@ Write at least:
 - a negative case for every barrier and exclusion. If you can delete the barrier and all tests still pass, the case is
   missing.
 
+- for a capability or consequence rule, a case for each state it can return. `espyal-queries` compares strings such as
+  `publish.yml:14 [confirmed, maintainer] from authorization/spoofable-actor-check`.
+
 Keep the tests outside `rules/` and `lib/`, and keep `test.mjs` and `tests/` out of the package's `files`.
 
 ## Run them
